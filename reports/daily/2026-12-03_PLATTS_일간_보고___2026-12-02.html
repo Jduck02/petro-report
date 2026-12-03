@@ -6,9 +6,9 @@
   <title>2026.12.02 아시아 원유·석유화학 데일리 시황</title>
   <style>
     @font-face {
-      font-family:Pretendard;
-      src:local("Pretendard");
-      font-display:swap;
+      font-family: Pretendard;
+      src: local("Pretendard");
+      font-display: swap;
     }
 
     :root {
@@ -279,26 +279,14 @@
 
     .charttop strong { color:#243b59; }
 
-    .controls {
-      display:flex;
-      gap:5px;
-    }
-
-    .controls button {
-      border:1px solid #d4dfec;
+    .badge-90 {
+      border:1px solid #234f9c;
       border-radius:7px;
-      background:white;
-      color:#465d79;
+      background:#234f9c;
+      color:#fff;
       font-size:12px;
       font-weight:800;
       padding:5px 12px;
-      cursor:pointer;
-    }
-
-    .controls button.active {
-      background:#234f9c;
-      color:#fff;
-      border-color:#234f9c;
     }
 
     .plot {
@@ -487,7 +475,7 @@
         -webkit-print-color-adjust:exact;
       }
 
-      .nav,.controls { display:none; }
+      .nav { display:none; }
       section { box-shadow:none; break-inside:avoid; }
 
       .kpi,.pill,.weightbar {
@@ -503,9 +491,9 @@
   <header class="hero">
     <div class="eyebrow">Asia-Pacific · Crude &amp; Petrochemicals · Executive Daily</div>
     <h1>아시아 원유·석유화학 데일리 시황</h1>
-    <div class="date">평가 기준 2026년 12월 2일 수요일 · 보고일 2026년 12월 3일 목요일 14:03 한국시간</div>
-    <h2>원유·납사·방향족 동반 상승 · 여천NCC 가중 차액은 원료비 상승으로 축소</h2>
-    <p>일본 도착 납사는 전 평가일보다 $21.25/mt 오른 $837.50/mt를 기록함. 프로필렌·스티렌·벤젠·PX는 상승했으나 에틸렌과 부타디엔은 보합에 머물러 지정 생산 가중치 합산 차액이 $246.64/mt로 $6.72/mt 축소됨. 호르무즈 해협의 12월 1일 확인 통항은 전일과 같은 24척이며, 선박 피격 위험과 중동산 원유 수출 회복이 가격에 상반된 영향을 줌.</p>
+    <div class="date">평가 기준 2026년 12월 2일 수요일 · 보고일 2026년 12월 3일 목요일, 한국시간</div>
+    <h2>원유·납사 동반 상승에 여천NCC 가중 차액 축소 · 방향족·MTBE 반등</h2>
+    <p>일본 도착 납사는 전 평가일 대비 $21.25/mt 오른 $837.50/mt를 기록함. 에틸렌과 부타디엔은 보합인 반면 프로필렌·스티렌·벤젠·톨루엔·PX·MTBE는 상승함. 납사 원가 상승분을 제품가격이 전부 흡수하지 못하면서 지정 생산 가중치 합산 차액은 $246.64/mt로 $6.72/mt 축소됨. 호르무즈 해협의 최근 확인 통항은 12월 1일 24척으로 11월 30일과 같으나, 11월 전체 통항 감소와 12월 2일 선박 피격으로 물류 위험이 지속됨.</p>
 
     <div class="pills">
       <span class="pill">납사 C+F Japan $837.50/mt</span>
@@ -560,16 +548,12 @@
 
     <div class="chartcard">
       <div class="charttop">
-        <strong>일별 가중 평균 차액 · 최근 평가 영업일 기준</strong>
-        <div class="controls" data-chart="avg">
-          <button type="button" class="active" data-days="7">7영업일</button>
-          <button type="button" data-days="30">30영업일</button>
-          <button type="button" data-days="90">90영업일</button>
-        </div>
+        <strong>일별 가중 평균 차액 · 최근 90 평가 영업일 기준</strong>
+        <span class="badge-90">90영업일</span>
       </div>
 
       <div class="plot">
-        <canvas id="avgChart" role="img" aria-label="여천NCC 제품 가중 평균 납사 대비 차액"></canvas>
+        <canvas id="avgChart" role="img" aria-label="여천NCC 제품 가중 평균 납사 대비 차액 90영업일"></canvas>
       </div>
 
       <div class="sub" id="avgStatus"></div>
@@ -593,25 +577,21 @@
     <div class="kpis" id="polymerCards"></div>
 
     <div class="notice">
-      제품 카드의 스프레드는 표시 평가가격 − 일본 도착 납사 $837.50/mt입니다. 에틸렌 카드에는 일반 표시 차액을 적용하며, 여천NCC 평균 지표에만 별도 $10/mt 차감을 적용합니다. FOB·CFR 및 지역이 다른 가격의 단순 차액으로, 동일 인도조건의 실현 마진은 아닙니다. 에탄 가격 단위는 미국 센트/갤런이며 다른 원료와 직접 비교하지 않습니다. 유도품의 전일 대비 수치는 해당 심볼의 실제 12월 1일 평가와 비교하며, 주간 시황의 전주 대비 변화와 구별합니다.
+      제품 카드의 스프레드는 표시 평가가격 − 일본 도착 납사 $837.50/mt입니다. 에틸렌 카드에는 일반 표시 차액을 적용하며, 여천NCC 평균 지표에만 별도 $10/mt 차감을 적용합니다. FOB·CFR 및 지역이 다른 가격의 단순 차액으로, 동일 인도조건의 실현 마진은 아닙니다. 에탄 가격 단위는 미국 센트/갤런이며 다른 원료와 직접 비교하지 않습니다.
     </div>
   </section>
 
   <section id="spreads">
-    <h2>제품별 납사 대비 차액 <span class="sub">동일 평가일 · USD/mt</span></h2>
+    <h2>제품별 납사 대비 차액 <span class="sub">동일 평가일 · 최근 90영업일 · USD/mt</span></h2>
 
     <div class="chartcard">
       <div class="charttop">
         <strong>에틸렌 · 프로필렌 · 부타디엔 · 벤젠 · 스티렌</strong>
-        <div class="controls" data-chart="spread">
-          <button type="button" class="active" data-days="7">7영업일</button>
-          <button type="button" data-days="30">30영업일</button>
-          <button type="button" data-days="90">90영업일</button>
-        </div>
+        <span class="badge-90">90영업일</span>
       </div>
 
       <div class="plot">
-        <canvas id="spreadChart" role="img" aria-label="제품별 납사 대비 가격 차액과 에틸렌 250달러 참고선"></canvas>
+        <canvas id="spreadChart" role="img" aria-label="제품별 납사 대비 가격 차액 90영업일과 에틸렌 250달러 참고선"></canvas>
       </div>
 
       <div class="legend" id="seriesLegend"></div>
@@ -645,18 +625,17 @@
         <h3 class="rising">상승 요인 · Bullish</h3>
         <strong>[공급 측면 / Supply Side]</strong>
         <ul>
-          <li>• 호르무즈 해협 인근 선박 피격과 항로 위험 지속으로 중동산 원유·LPG 운송 차질 우려가 커짐에 따라 원유와 북아시아 LPG 가격을 지지함.</li>
-          <li>• 중국 일부 PDH 설비의 프로필렌 판매 중단으로 현물 공급이 타이트해짐에 따라 한국 FOB 프로필렌 평가가 $20/mt 상승함.</li>
-          <li>• 미국발 아시아향 에틸렌 공급 기회가 줄고 아시아 크래커가 가동률 확대에 신중해짐에 따라 에틸렌 현물가격의 하단을 지지함.</li>
-          <li>• 동중국 스티렌 항만 재고가 전주보다 17,000mt 감소한 14,800mt로 파악됨에 따라 근월 공급 부담이 줄어 스티렌 가격 상승을 뒷받침함.</li>
+          <li>호르무즈 해협 11월 통항이 743척으로 10월 887척보다 감소하고 12월 2일 LNG 선박 피격이 보고됨에 따라 원유·원료 운송 위험 프리미엄이 유지됨.</li>
+          <li>미국에서 아시아로 향하는 에틸렌 원거리 화물의 채산성이 약화되고 아시아 크래커가 증산에 신중함에 따라 동북아 에틸렌 현물 공급이 제한됨.</li>
+          <li>중국 일부 PDH 설비의 프로필렌 판매 중단과 한국 크래커 감산이 근월 공급을 줄임에 따라 중국 프로필렌 가격을 지지함.</li>
+          <li>중국 동부 벤젠 항만 재고와 스티렌 항만 재고가 감소함에 따라 근월 방향족·스티렌 판매자의 가격 인하 압력이 제한됨.</li>
         </ul>
 
         <strong>[수요 측면 / Demand Side]</strong>
         <ul>
-          <li>• 한국 구매자들의 1월 도착 납사 구매 입찰이 늘어남에 따라 단기 현물 구매 기반이 유지됨. 원유 상승과 함께 일본 도착 납사 평가가 $21.25/mt 상승함.</li>
-          <li>• 동중국 벤젠 항만 재고가 전주보다 13,000mt 감소하고 현지 판매가격이 인상됨에 따라 한국 FOB 벤젠 평가가 $31/mt 상승함.</li>
-          <li>• 중국 일부 TDP·HDA 설비의 정비 종료 후 톨루엔 구매가 늘어남에 따라 한국 FOB 톨루엔 평가가 $16/mt 상승함.</li>
-          <li>• 중국 내 PP 가격과 선물시장이 반등함에 따라 극동아시아 PP 래피아의 전일 평가가 $10/mt 상승함. 다만 역외 수요 확대와는 구별함.</li>
+          <li>한국 업체들의 1월 도착 납사 구매 입찰이 이어짐에 따라 근월 아시아 납사 화물에 대한 구매 관심이 유지됨.</li>
+          <li>중국 내 PP 수요와 재고 보충 매수가 프로필렌·PP 판매를 지지함에 따라 중국 내수 가격이 상승함.</li>
+          <li>중국 일부 톨루엔 전환설비가 정비 후 원료 구매를 재개함에 따라 현지 톨루엔 구매가 증가함.</li>
         </ul>
       </div>
 
@@ -664,52 +643,52 @@
         <h3 class="falling">하락 요인 · Bearish</h3>
         <strong>[공급 측면 / Supply Side]</strong>
         <ul>
-          <li>• 중동 원유 수출이 11월 18~24일 주간에 전주보다 254만 b/d 증가하고 우회 항로가 활용됨에 따라 해협 통항 감소가 실제 원유 공급 감소로 이어지는 폭을 완화함.</li>
-          <li>• 미국 LPG의 극동아시아향 선적이 11월 27일 종료 주간에 증가함에 따라 북아시아 도착 물량의 부족 우려를 일부 완화함.</li>
-          <li>• 동남아 일부 PX 판매자의 현물 출하 가능성이 높아지고 중국 PDH 설비의 향후 재가동 가능성이 남아 있어 PX·프로필렌의 추가 상승 폭을 제한함.</li>
-          <li>• 아시아 PE 공급은 비용과 설비 차질로 제한돼 있으나 전반적인 심각한 물량 부족은 나타나지 않아 유도품 전반의 가격 급등을 제약함.</li>
+          <li>중동산 원유의 대체 운송 경로가 확보되면서 11월 24일 종료 주간 수출이 전쟁 이전 수준의 약 90%까지 회복됨에 따라 원유 가격의 추가 상승을 제한함.</li>
+          <li>미국산 LPG의 극동아시아행 선적이 증가함에 따라 중동발 물류 차질로 발생한 북아시아 공급 부족을 일부 완화함.</li>
+          <li>동남아 PP 시장의 높은 가동률과 경쟁력 있는 역외 화물 제시가 구매자의 선택지를 넓힘에 따라 판매자의 가격 인상 여력을 제한함.</li>
+          <li>향후 중국 PDH 설비 재가동과 아시아 PE·PP 신규 공급 가능성이 높아짐에 따라 현재의 현물 공급 부족이 장기간 지속될 가능성을 낮춤.</li>
         </ul>
 
         <strong>[수요 측면 / Demand Side]</strong>
         <ul>
-          <li>• 납사가 $21.25/mt 상승하는 동안 에틸렌·부타디엔은 보합에 머묾에 따라 주요 제품의 원료비 전가가 제한되고 여천NCC 지정 가중치 합산 차액이 $6.72/mt 축소됨.</li>
-          <li>• 북아시아 LPG 가격이 각각 $36/mt 올랐지만 현물 매수 관심이 매우 적고 평가 과정에서 거래가 성사되지 않아 상승세의 수요 기반은 제한적임.</li>
-          <li>• 중국 외 지역의 PP 구매자가 가격 인상에 신중하고 경쟁 화물이 공급됨에 따라 중국 내 가격 상승이 역내 전체 시장으로 확대되는 속도를 제한함.</li>
-          <li>• PE 가공업체의 최종제품 주문이 약하고 연말 재고 관리가 우선되면서 HDPE·LLDPE 구매가 필요 물량 중심에 머묾. LDPE의 일부 공급 제약에도 전반적인 PE 구매 회복은 제한적임.</li>
+          <li>납사가 $21.25/mt 상승했으나 에틸렌·부타디엔이 보합에 머묾에 따라 여천NCC 지정 가중치 합산 차액이 $6.72/mt 축소됨.</li>
+          <li>북아시아 LPG 현물 구매가 제한적이고 12월 2일 아시아 종가 거래도 체결되지 않음에 따라 원유 상승을 반영한 LPG 반등의 지속성이 약해짐.</li>
+          <li>아시아 PE 가공업체가 연말 재고 관리와 부진한 완제품 주문으로 필요 물량만 구매함에 따라 원료비 상승분의 수지 가격 전가가 제한됨.</li>
+          <li>중국 외 PP 수출시장과 인도향 스티렌 구매가 약함에 따라 중국 내수 가격 상승이 역내 전반의 지속적 수요 회복으로 이어지지 못함.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <section id="outlook">
-    <h2>3. 단기 가격 전망 <span class="sub">12월 2일 평가 및 최근 단기 전망 기준 · 향후 1~2주</span></h2>
+    <h2>3. 단기 가격 전망 <span class="sub">12월 2일 평가 및 최근 단기 시황 기준 · 향후 1~2주</span></h2>
 
     <div class="outlook">
       <div class="pane">
         <h3>원유 · 원료</h3>
-        <p>• <strong>WTI</strong> - 보합 : 해상 공격 위험이 가격을 지지하나 미국 상업용 원유 재고 증가와 중동 수출 회복이 상승 폭을 제한함. 지정 범위 내 변동성 높게 유지될 가능성 있음.</p>
-        <p>• <strong>Dated Brent</strong> - 보합 : 중동 운송 위험이 해상 현물가격을 지지함. 중동산 공급 회복과 원유 시장의 공급 여유가 지속되면 추가 상승은 제한됨.</p>
-        <p>• <strong>Dubai</strong> - 보합 : 호르무즈 선박 사고가 중동산 조달 위험을 높임. 우회 수출 증가와 최근 수출 회복은 현물 공급 부족 우려를 완화함.</p>
-        <p>• <strong>Naphtha C+F Japan</strong> - 강보합 : 겨울철 혼합원료 선택에서 납사 선호와 한국의 근월 구매가 가격을 지지함. 중동·서방 유입 증가 및 약한 휘발유 혼합 수요가 상승 폭을 제한함.</p>
-        <p>• <strong>Ethane US</strong> - 보합 : 미국 크래커 및 수출 수요가 가격을 지지하나 2일 평가가 1.375¢/gal 하락함. 미국 내 공급과 가스가격 변화에 따라 반등 폭이 제한될 수 있음.</p>
-        <p>• <strong>C3 LPG CFR North Asia</strong> - 강보합 : 겨울철 수요와 중동 운송 위험이 가격 하단을 지지함. 미국발 공급 증가와 저조한 현물 구매가 추가 상승을 제한함.</p>
-        <p>• <strong>C4 LPG CFR North Asia</strong> - 강보합 : 겨울철 부탄 혼합 수요와 중동 수송 위험이 가격을 지지함. 고가에 따른 구매 저항과 역외 화물 유입이 상승 폭을 제한함.</p>
+        <p>• <strong>WTI</strong> - 보합 : 호르무즈 해상 위험이 가격을 지지함. 미국 상업용 원유 재고 증가와 중동 수출 회복이 추가 상승을 제한함.</p>
+        <p>• <strong>Dated Brent</strong> - 강보합 : 중동 선박 피격과 운송 위험이 해상 원유 가격을 지지함. 대체 경로를 통한 수출 회복으로 상승 폭은 제한됨.</p>
+        <p>• <strong>Dubai</strong> - 강보합 : 해협 통항 감소와 선박 공격이 중동산 조달 위험을 높임. 중동 수출량 회복은 추가 상승을 제한함.</p>
+        <p>• <strong>Naphtha C+F Japan</strong> - 강보합 : 한국의 1월 화물 입찰과 원유 반등이 근월 가격을 지지함. 서방 물량 유입과 연말 보수적 구매는 상승 폭을 제한함.</p>
+        <p>• <strong>Ethane US</strong> - 보합 : 중국의 미국산 에탄 수입 수요가 유지됨. 2일 미국 현물가격 하락으로 즉각적인 상승 압력은 제한됨.</p>
+        <p>• <strong>C3 LPG CFR North Asia</strong> - 보합 : 겨울철 수요와 중동 물류 위험이 가격 하단을 지지함. 미국산 선적 증가와 적은 현물 구매가 추가 상승을 제한함.</p>
+        <p>• <strong>C4 LPG CFR North Asia</strong> - 강보합 : 겨울철 휘발유 혼합 수요와 중동 공급 불확실성이 가격을 지지함. 높은 부탄 원료비는 크래커 구매를 제한함.</p>
       </div>
 
       <div class="pane">
         <h3>제품 · 유도품</h3>
-        <p>• <strong>Ethylene CFR NE Asia</strong> - 강보합 : 미국발 원거리 화물 유입 여지가 줄고 역내 생산 확대도 제한됨에 따라 가격 하단이 지지됨. PE 구매 둔화는 상승 폭을 제한함.</p>
-        <p>• <strong>Propylene FOB Korea</strong> - 강보합 : 중국 PDH 판매 중단과 한국 크래커 저율 가동으로 현물 공급이 타이트함. 향후 PDH 재가동과 높은 원료비에 대한 PP 생산자의 저항이 추가 상승을 제한함.</p>
-        <p>• <strong>Butadiene FOB Korea</strong> - 보합 : 낮은 크래커 가동률이 공급을 제한해 가격 하단을 지지함. 합성고무 구매 확대가 약해 큰 폭의 추가 상승은 어려움.</p>
-        <p>• <strong>MTBE FOB Singapore</strong> - 보합 : 원유 반등이 MTBE 가격을 지지함. 중국 생산자의 수익성 악화에도 역내 수요가 약하고 타 지역 공급이 충분해 추가 상승 지속성은 제한됨.</p>
-        <p>• <strong>Styrene FOB Korea</strong> - 강보합 : 동중국 항만 재고 감소와 벤젠 상승으로 근월 가격이 지지됨. 유도품 주문 부진과 향후 재고 회복 가능성은 상승 폭을 제한함.</p>
-        <p>• <strong>Benzene FOB Korea</strong> - 강보합 : 동중국 항만 재고 감소와 원유·납사 상승이 근월 가격을 지지함. 유도품 업체의 신중한 구매와 수입 물량 증가는 추가 상승을 제약함.</p>
-        <p>• <strong>Toluene FOB Korea</strong> - 보합 : 중국 일부 설비의 원료 구매가 가격 하단을 지지함. 겨울철 휘발유 혼합 수요 약세와 부진한 수출 거래가 상승 폭을 제한함.</p>
-        <p>• <strong>PX FOB Korea</strong> - 보합 : 원유·납사 및 PX·PTA 선물 반등이 가격을 지지함. 동남아 현물 공급 확대 가능성과 제한적인 구매가 추가 상승을 제약함.</p>
-        <p>• <strong>HDPE Film CFR FE Asia</strong> - 약보합 : 가공업체의 필요 물량 중심 구매로 원료비 상승분의 제품가격 전가가 어려움. 역내 생산 차질은 하락 폭을 일부 제한함.</p>
-        <p>• <strong>PP Raffia CFR FE Asia</strong> - 보합 : 중국 내 PP·프로필렌 상승과 낮은 PDH 가동률이 가격 하단을 지지함. 중국 외 시장의 경쟁 화물과 약한 구매가 상승 폭을 제한함.</p>
-        <p>• <strong>LLDPE Butene CFR FE Asia</strong> - 약보합 : 연말 재고 관리와 약한 최종제품 주문으로 현물 구매가 둔화됨. 역내 공급 제약만으로는 지속적인 가격 인상이 어려움.</p>
-        <p>• <strong>LDPE G-P CFR FE Asia</strong> - 강보합 : 중국 일부 지역의 필름용 LDPE 공급 제약이 가격을 지지함. 가공업체의 신중한 발주와 역내 공급 회복 가능성이 상승 폭을 제한함.</p>
+        <p>• <strong>Ethylene CFR NE Asia</strong> - 강보합 : 미국발 원거리 화물 유입 감소와 아시아 크래커 증산 자제로 근월 공급이 제한됨. 약한 PE 구매가 추가 상승을 제약함.</p>
+        <p>• <strong>Propylene FOB Korea</strong> - 강보합 : 중국 PDH 판매 중단과 역내 크래커 감산이 현물 공급을 제한함. 설비 재가동과 수출시장 구매 부진은 상승 폭을 제한함.</p>
+        <p>• <strong>Butadiene FOB Korea</strong> - 보합 : 근월 수급이 안정되고 달러화 현물 거래가 적어 가격 변동이 제한됨. 원유 반등이 하단을 지지함.</p>
+        <p>• <strong>MTBE FOB Singapore</strong> - 보합 : 원유 가격 반등이 매도 호가를 지지함. 중국 생산자의 수익성 부담과 역내 부진한 구매가 추가 상승을 제한함.</p>
+        <p>• <strong>Styrene FOB Korea</strong> - 강보합 : 중국 동부 항만 재고 감소와 벤젠 반등이 근월 가격을 지지함. 인도 구매 부진과 향후 재고 회복이 상승 폭을 제한함.</p>
+        <p>• <strong>Benzene FOB Korea</strong> - 강보합 : 중국 항만 재고 감소와 원유·납사 상승이 근월 가격을 지지함. 유도품 업체의 필요 물량 중심 구매가 추가 상승을 제한함.</p>
+        <p>• <strong>Toluene FOB Korea</strong> - 보합 : 중국 일부 전환설비의 원료 구매 재개가 가격을 지지함. 계절적 휘발유 혼합 수요 약세가 상승 폭을 제한함.</p>
+        <p>• <strong>PX FOB Korea</strong> - 강보합 : 원유·납사 상승과 역외 공급 제약이 가격 하단을 지지함. 생산 회복 가능성과 약한 폴리에스터 구매가 추가 상승을 제한함.</p>
+        <p>• <strong>HDPE Film CFR FE Asia</strong> - 약보합 : 완제품 주문 부진으로 가공업체가 필요 물량만 구매함. 역내 공급 제약은 하락 폭을 제한함.</p>
+        <p>• <strong>PP Raffia CFR FE Asia</strong> - 보합 : 중국 내수 PP·프로필렌 가격 상승이 하단을 지지함. 동남아 공급 여유와 수출 구매 저항이 추가 상승을 제한함.</p>
+        <p>• <strong>LLDPE Butene CFR FE Asia</strong> - 약보합 : 연말 구매 관망과 재고 축소가 현물 거래를 제한함. 제한적인 공급이 급격한 하락을 완화함.</p>
+        <p>• <strong>LDPE G-P CFR FE Asia</strong> - 보합 : 중국 남부 일부 공급 차질이 가격을 지지함. 농업용 필름 수요 둔화와 가공업체의 보수적 구매가 상승을 제한함.</p>
       </div>
     </div>
   </section>
@@ -726,7 +705,7 @@
           <canvas id="crudeChart" role="img" aria-label="원유 벤치마크 12월 1일과 2일 평가"></canvas>
         </div>
 
-        <p>12월 1일 대비 2일 WTI는 $0.58/b, Dated Brent는 $0.050/b, Dubai는 $4.19/b 상승함. 미국·유럽·아시아 평가시각이 다르므로 상승 폭을 동일 시점의 시장 반응으로 비교하지 않음.</p>
+        <p>12월 1일 대비 2일 WTI는 $0.58/b, Dated Brent는 $0.05/b, Dubai는 $4.19/b 상승함. 미국·유럽·아시아의 평가 지역과 시각이 서로 달라 상승 폭은 동일 시점의 반응을 뜻하지 않음.</p>
       </div>
 
       <div class="chartcard mini">
@@ -737,12 +716,12 @@
           <canvas id="straitChart" role="img" aria-label="호르무즈 해협 11월 30일과 12월 1일 양방향 전체 선박 통항"></canvas>
         </div>
 
-        <p>12월 1일 확인된 통항은 24척으로 11월 30일 24척과 같음. 12월 1일에는 11척이 걸프만으로 진입하고 13척이 빠져나감. 12월 2일에는 해협을 지나던 LNG 운반선의 피격이 보고되어 물류 위험이 지속됨.</p>
+        <p>12월 1일 확인된 통항은 24척으로 11월 30일과 같음. 11월 전체 통항은 743척으로 10월 887척보다 감소했으며, 이 가운데 유조선 통항은 383척으로 10월 454척보다 적음. 월간 통항 집계는 잠정치임.</p>
       </div>
     </div>
 
     <div class="notice">
-      통항 차트의 최신 확인 관측일은 12월 1일입니다. 12월 2일 통항 확정치로 표시하지 않습니다. 선박 식별 신호의 교란과 추후 자료 수정 가능성이 있어 통항 수치는 잠정치입니다. 11월 전체 관측 통항은 743회로 10월 887회보다 적었습니다.
+      통항 차트의 최신 확인 관측일은 12월 1일입니다. 12월 2일 통항 확정치로 표시하지 않습니다. 12월 2일에는 해협을 통과하려던 LNG 선박 피격이 보고되어 운송·보험 위험에 대한 모니터링이 요구됩니다.
     </div>
   </section>
 
@@ -754,27 +733,28 @@
 
 const reportDate="2026-12-02";
 const naphtha=837.50;
+const FIXED_DAYS=90;
 
 const items=[
-  ["WTI Cushing Mo01","PCACG00",86.99,0.58,"USD/bbl","raw","• 중동 해상 공격으로 공급 차질 우려가 커짐에 따라 $0.58/b 상승함. 미국 원유 재고 증가가 상승 폭을 제한함."],
-  ["Dated Brent","PCAAS00",103.065,0.050,"USD/bbl","raw","• 중동 운송 위험이 해상 원유가격을 지지하는 가운데 북해 현물 평가가 $0.050/b 상승함."],
-  ["Dubai Mo01","PCAAT00",89.60,4.19,"USD/bbl","raw","• 호르무즈 해협의 선박 사고 위험이 중동산 원유의 공급 불안을 높임에 따라 아시아 근월 평가가 $4.19/b 상승함."],
-  ["Naphtha C+F Japan","PAAAD00",837.50,21.25,"USD/mt","raw","• 원유 상승과 한국 구매자들의 1월 도착 화물 입찰이 가격을 지지함에 따라 일본 도착 납사가 $21.25/mt 상승함."],
-  ["Ethane US","PMUDB05",22.500,-1.375,"US¢/gal","raw","• 미국 몬트벨뷰 에탄 가격이 1.375¢/gal 하락함. 수출 및 크래커 수요가 유지되지만 당일 원료가격은 약세를 보임."],
-  ["C3 LPG CFR North Asia","PMAAV00",919.50,36.00,"USD/mt","raw","• 원유 반등과 중동 운송 위험을 반영해 북아시아 도착 프로판이 $36/mt 상승함. 현물 매수는 여전히 제한적임."],
-  ["C4 LPG CFR North Asia","PMAAF00",985.50,34.00,"USD/mt","raw","• 원유 상승과 겨울철 공급 위험으로 지정 북아시아 도착 부탄 평가가 전일보다 $34/mt 상승함. 현물 거래는 제한적임."],
-  ["Ethylene CFR NE Asia","AAOTM00",1195,0,"USD/mt","products","• 미국발 원거리 공급 여지가 줄고 아시아 크래커의 증산이 제한돼 가격 하단이 지지됨. 북동아시아 평가 보합임."],
-  ["Propylene Poly Grade FOB Korea","AAUXJ00",1200,20,"USD/mt","products","• 중국 일부 PDH 설비의 판매 중단으로 역내 현물 공급이 타이트해짐에 따라 한국 FOB 평가가 $20/mt 상승함."],
-  ["Butadiene FOB Korea","AAWWM00",1860,0,"USD/mt","products","• 중국 내 가격은 원유·선물 강세를 반영해 올랐으나 역외 달러화 거래가 한산해 한국 FOB 평가는 보합임."],
-  ["MTBE FOB Singapore","PHALF11",874.02,39.23,"USD/mt","products","• 원유 상승을 반영해 싱가포르 FOB MTBE가 $39.23/mt 상승함. 중국 내 약한 수요는 추가 상승을 제약함."],
-  ["Styrene FOB Korea · LC 90일","AAMFL00",1225,21,"USD/mt","products","• 동중국 항만 재고 감소와 벤젠·원유 상승으로 한국 FOB 스티렌 평가가 $21/mt 상승함."],
-  ["Benzene FOB Korea","PHASM05",984,31,"USD/mt","products","• 동중국 항만 재고 감소와 원유·방향족 가격 상승으로 한국 FOB 벤젠 평가가 $31/mt 상승함."],
-  ["Toluene FOB Korea","PHASO05",912,16,"USD/mt","products","• 중국 일부 설비의 정비 종료 후 톨루엔 구매가 늘고 원유가 상승함에 따라 한국 FOB 평가가 $16/mt 상승함."],
-  ["PX FOB Korea","PHASS05",1093,19,"USD/mt","products","• 원유·납사와 중국 PX·PTA 선물이 동반 상승함에 따라 한국 FOB PX 평가가 $19/mt 상승함."],
-  ["HDPE Film CFR FE Asia","AATYE00",1120,0,"USD/mt","polymers","• 극동아시아 지정 심볼의 전일 평가는 보합임. 주간으로는 $10/mt 상승했으나 가공업체 구매는 필요 물량 중심임."],
-  ["PP Raffia CFR FE Asia","PHBIK00",1220,10,"USD/mt","polymers","• 중국 내 PP와 원료 프로필렌 가격 강세가 가격을 지지해 극동아시아 지정 심볼이 전일보다 $10/mt 상승함."],
-  ["LLDPE Butene CFR FE Asia","PHAGZ00",1100,0,"USD/mt","polymers","• 최종제품 주문 둔화와 가공업체의 연말 재고 관리로 극동아시아 지정 평가가 보합임."],
-  ["LDPE G-P CFR FE Asia","PHAHT00",1270,0,"USD/mt","polymers","• 중국 일부 지역의 필름용 공급 제약이 가격을 지지하나 지정 심볼의 전일 평가는 보합임. 주간으로는 $50/mt 상승함."]
+  ["WTI Cushing Mo01","PCACG00",86.99,0.58,"USD/bbl","raw","• 호르무즈 해상 위험이 가격을 지지함. 미국 상업용 원유 재고 증가는 상승 폭을 제한함."],
+  ["Dated Brent","PCAAS00",103.065,0.050,"USD/bbl","raw","• 중동 선박 공격에 따른 해상 원유 공급 우려가 유지됨. 중동 수출 회복은 추가 상승을 제한함."],
+  ["Dubai Mo01","PCAAT00",89.60,4.19,"USD/bbl","raw","• 해협 통항 위험이 중동산 원유 조달 우려를 높임. 아시아 근월 평가가 $4.19/b 상승함."],
+  ["Naphtha C+F Japan","PAAAD00",837.50,21.25,"USD/mt","raw","• 원유 반등과 한국 업체의 1월 도착 화물 입찰로 납사가 $21.25/mt 상승함."],
+  ["Ethane US","PMUDB05",22.50,-1.375,"US¢/gal","raw","• 미국 에탄 평가가 1.375¢/gal 하락함. 아시아 수입용 원료 수요는 가격 하단을 지지함."],
+  ["C3 LPG CFR North Asia","PMAAV00",919.50,36.00,"USD/mt","raw","• 원유 반등과 겨울철 공급 우려로 프로판이 $36/mt 상승함. 현물 구매 관심은 제한적임."],
+  ["C4 LPG CFR North Asia","PMAAF00",985.50,34.00,"USD/mt","raw","• 겨울철 혼합 수요와 물류 위험 속에 부탄이 $34/mt 상승함. 프로판 대비 가격 차이는 $66/mt임."],
+  ["Ethylene CFR NE Asia","AAOTM00",1195,0,"USD/mt","products","• 미국발 원거리 화물 유입이 줄고 아시아 크래커가 증산에 신중함. 가격은 보합임."],
+  ["Propylene Poly Grade FOB Korea","AAUXJ00",1200,20,"USD/mt","products","• 중국 일부 PDH 설비의 판매 중단으로 역내 현물 공급이 제한됨. 한국 FOB 가격이 $20/mt 상승함."],
+  ["Butadiene FOB Korea","AAWWM00",1860,0,"USD/mt","products","• 달러화 현물 거래가 적고 근월 수급이 안정됨. 한국 FOB 가격은 보합임."],
+  ["MTBE FOB Singapore","PHALF11",874.02,39.23,"USD/mt","products","• 원유 가격 반등을 따라 싱가포르 FOB 가격이 $39.23/mt 상승함. 역내 구매는 여전히 신중함."],
+  ["Styrene FOB Korea · 일간","AAMFL00",1225,21,"USD/mt","products","• 중국 항만 재고 감소와 원유·벤젠 상승이 가격을 지지함. 한국 FOB 가격이 $21/mt 상승함."],
+  ["Benzene FOB Korea","PHASM05",984,31,"USD/mt","products","• 원유·방향족 가격 상승과 중국 항만 재고 감소로 한국 FOB 가격이 $31/mt 상승함."],
+  ["Toluene FOB Korea","PHASO05",912,16,"USD/mt","products","• 원유 상승과 중국 일부 전환설비의 구매 재개로 한국 FOB 가격이 $16/mt 상승함."],
+  ["PX FOB Korea","PHASS05",1093,19,"USD/mt","products","• 원유·납사 및 PX 선물 가격 상승을 따라 한국 FOB 가격이 $19/mt 상승함."],
+  ["HDPE Film CFR FE Asia","AATYE00",1120,0,"USD/mt","polymers","• 가공업체의 구매가 필요 물량에 집중돼 가격 인상이 제한됨. 극동아시아 평가는 보합임."],
+  ["PP Raffia CFR FE Asia","PHBIK00",1220,10,"USD/mt","polymers","• 중국 내수 가격 상승이 역내 가격을 지지함. 극동아시아 평가는 $10/mt 상승함."],
+  ["LLDPE Butene CFR FE Asia","PHAGZ00",1100,0,"USD/mt","polymers","• 연말 재고 관리와 약한 완제품 주문으로 구매가 제한됨. 극동아시아 평가는 보합임."],
+  ["LDPE G-P CFR FE Asia","PHAHT00",1270,0,"USD/mt","polymers","• 중국 일부 지역의 공급 차질이 가격을 지지하나 계절적 필름 수요는 둔화함. 평가는 보합임."]
 ].map(([name,symbol,price,change,unit,group,note])=>({
   name,symbol,price,change,unit,group,note,
   pct:100*change/(price-change)
@@ -986,7 +966,7 @@ function parseHistoricalCsv(csv) {
   }
 
   if (
-    parsed.length!==90 ||
+    parsed.length!==FIXED_DAYS ||
     parsed[0].date!=="2026-07-28" ||
     parsed[parsed.length-1].date!==reportDate
   ) {
@@ -1032,7 +1012,7 @@ for (const item of items) {
       (${signed(item.pct)}%)
     </div>
     ${spread}
-    <span class="symbol">${item.symbol} · ${item.unit}</span>
+    <span class="symbol">${item.symbol} · ${item.unit} · 12/02 평가</span>
   `;
 
   document.getElementById(
@@ -1048,7 +1028,7 @@ for (const item of items) {
 
   summary.innerHTML=`
     <strong>
-      ${item.name} · ${priceText(item)} ·
+      • ${item.name} · ${priceText(item)} ·
       ${changeText(item)}
     </strong>
     <p>${item.note}</p>
@@ -1089,8 +1069,6 @@ for (const entry of series) {
   label.append(box,dot,document.createTextNode(entry.name));
   document.getElementById("seriesLegend").appendChild(label);
 }
-
-const periods={avg:7,spread:7};
 
 function setup(id) {
   const canvas=document.getElementById(id);
@@ -1385,9 +1363,7 @@ function updateAverageCards() {
 function render() {
   updateAverageCards();
 
-  const avgObs=lastBusinessObservations(
-    periods.avg
-  );
+  const avgObs=lastBusinessObservations(FIXED_DAYS);
 
   drawLine(
     "avgChart",
@@ -1401,11 +1377,9 @@ function render() {
   );
 
   document.getElementById("avgStatus").textContent=
-    statusText(avgObs,periods.avg);
+    statusText(avgObs,FIXED_DAYS);
 
-  const spreadObs=lastBusinessObservations(
-    periods.spread
-  );
+  const spreadObs=lastBusinessObservations(FIXED_DAYS);
 
   const visibleSeries=series.filter(
     entry=>active.has(entry.key)
@@ -1430,7 +1404,7 @@ function render() {
   }
 
   document.getElementById("spreadStatus").textContent=
-    statusText(spreadObs,periods.spread)+
+    statusText(spreadObs,FIXED_DAYS)+
     " · 에틸렌 표시 차액은 가격에서 납사만 차감합니다.";
 
   drawBars(
@@ -1455,26 +1429,6 @@ function render() {
     "척"
   );
 }
-
-document.querySelectorAll(
-  ".controls button"
-).forEach(button=>{
-  button.addEventListener("click",()=>{
-    const group=button.closest(".controls");
-
-    group.querySelectorAll("button").forEach(
-      element=>element.classList.remove("active")
-    );
-
-    button.classList.add("active");
-
-    periods[group.dataset.chart]=Number(
-      button.dataset.days
-    );
-
-    render();
-  });
-});
 
 window.addEventListener("resize",render);
 render();
