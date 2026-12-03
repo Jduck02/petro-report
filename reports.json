@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1796339985578",
+    "title": "PLATTS 일간 보고 | 2026-12-03",
+    "category": "daily",
+    "date": "2026-12-04",
+    "provider": "PLATTS",
+    "summary": "원유·에틸렌 하락에 여천NCC 가중 차액 축소 · 납사는 소폭 상승",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-04_PLATTS_일간_보고___2026-12-03.html"
+  },
+  {
     "id": "user-1796286697566",
     "title": "PLATTS 일간 보고 | 2026-12-02",
     "category": "daily",
