@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1796274452933",
+    "title": "PLATTS 일간 보고 | 2026-12-02",
+    "category": "daily",
+    "date": "2026-12-03",
+    "provider": "PLATTS",
+    "summary": "원유·납사·방향족 동반 상승 · 여천NCC 가중 차액은 원료비 상승으로 축소",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-03_PLATTS_일간_보고___2026-12-02.html"
+  },
+  {
     "id": "user-1795758792511",
     "title": "PLATTS 일간 보고 | 2026-11-26",
     "category": "daily",
