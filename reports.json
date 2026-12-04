@@ -62,21 +62,15 @@
     "filePath": "./reports/daily/2026-12-01_PLATTS_일간_보고___2026-11-30.html"
   },
   {
-    "id": "user-1796087337941",
+    "id": "user-1796366337720",
     "title": "PLATTS 일간 보고 | 2026-11-27",
     "category": "daily",
     "date": "2026-11-30",
-    "summary": "납사 급등에 가중 차액 축소 · 벤젠·PX 상승에도 톨루엔·LPG 약세",
+    "provider": "PLATTS",
+    "summary": "중동 공급 위험에 원유·LPG·방향족 반등 · 납사 상승으로 가중 차액 소폭 축소",
     "tags": [
-      "일간",
-      "시장보고",
-      "원유",
-      "납사",
-      "에틸렌",
-      "프로필렌",
-      "벤젠",
-      "스티렌",
-      "제품"
+      "석유화학",
+      "시황"
     ],
     "author": "PLATTS",
     "filePath": "./reports/daily/2026-11-30_PLATTS_일간_보고___2026-11-27.html"
