@@ -42,6 +42,20 @@
     "filePath": "./reports/daily/2026-12-03_PLATTS_일간_보고___2026-12-02.html"
   },
   {
+    "id": "user-1796367180819",
+    "title": "PLATTS 일간 보고 | 2026-12-01",
+    "category": "daily",
+    "date": "2026-12-02",
+    "provider": "PLATTS",
+    "summary": "납사 하락에 가중 차액 확대 · WTI·Dated Brent 상승, Dubai·북아시아 LPG 약세",
+    "tags": [
+      "석유화학",
+      "시황"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-02_PLATTS_일간_보고___2026-12-01.html"
+  },
+  {
     "id": "user-1796087744085",
     "title": "PLATTS 일간 보고 | 2026-11-30",
     "category": "daily",
