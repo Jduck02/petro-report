@@ -1,5 +1,19 @@
 [
   {
+    "id": "user-1796599095639",
+    "title": "PLATTS 일간 보고 | 2026-12-04",
+    "category": "daily",
+    "date": "2026-12-07",
+    "provider": "PLATTS",
+    "summary": "납사 급락에 여천NCC 가중 차액 확대 · 에틸렌 반등, 방향족·MTBE 하락",
+    "tags": [
+      "석유화학",
+      "시황"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-07_PLATTS_일간_보고___2026-12-04.html"
+  },
+  {
     "id": "user-1796364644047",
     "title": "PLATTS 일간 보고 | 2026-12-03",
     "category": "daily",
