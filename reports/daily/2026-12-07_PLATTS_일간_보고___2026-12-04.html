@@ -331,6 +331,22 @@
 
     .legend input { accent-color:#315eae; }
 
+    .legend .legend-square {
+      width:13px;
+      height:13px;
+      display:inline-block;
+      flex:0 0 13px;
+      border:1px solid currentColor;
+      background:currentColor;
+      print-color-adjust:exact;
+      -webkit-print-color-adjust:exact;
+    }
+
+    .legend .legend-name {
+      font-weight:800;
+      color:inherit;
+    }
+
     .group-title {
       margin:24px 0 10px;
       padding-bottom:7px;
@@ -492,10 +508,12 @@
       .nav,.controls { display:none; }
       section { box-shadow:none; break-inside:avoid; }
 
-      .kpi,.pill,.weightbar {
+      .kpi,.pill,.weightbar,.legend,.legend-square {
         print-color-adjust:exact;
         -webkit-print-color-adjust:exact;
       }
+
+      .legend input { display:none; }
     }
   </style>
 </head>
@@ -506,7 +524,7 @@
     <div class="eyebrow">Asia-Pacific · Crude &amp; Petrochemicals · Executive Daily</div>
     <h1>아시아 원유·석유화학 데일리 시황</h1>
     <div class="date">평가 기준 2026년 12월 4일 금요일 · 보고일 2026년 12월 7일 월요일, 한국시간 · 12월 4\~6일 발간 내용 반영</div>
-    <h2>원유·납사 동반 하락에 가중 차액 확대 · 에틸렌 반등에도 방향족·MTBE 약세</h2>
+    <h2>원유·납사 동반 하락에 가중 차액 확대 · 에틸렌 반등에도 방향족 약세</h2>
     <p>일본 도착 납사는 전 평가일 대비 $28.00/mt 내린 $811.75/mt를 기록함. 에틸렌은 $20/mt 상승했으나 프로필렌·부타디엔과 방향족 제품은 하락함. 납사의 하락 폭이 제품가격 하락 폭을 대체로 웃돌면서 지정 생산 가중치 합산 차액은 $249.19/mt로 전 평가일보다 $19.99/mt 확대됨. 원유 세 지표도 하락했으며, 중동 수출 회복이 해상 운송 위험보다 가격에 크게 반영됨. 호르무즈 해협의 최신 확인 통항은 12월 3일 22척으로, 선박 안전 위험과 물류 제약은 지속됨.</p>
 
     <div class="pills">
@@ -530,7 +548,7 @@
   <section id="avg">
     <h2>평균 SPREAD <span class="sub">지정 생산 가중치 · USD/mt</span></h2>
 
-    <div class="weightbar" aria-label="에틸렌 30, 프로필렌 18, 벤젠 6, 스티렌 5, 부타디엔 4, 톨루엔 3, MTBE 2, IS-XL 2, 기타 31퍼센트">
+    <div class="weightbar" aria-label="에틸렌 30, 프로필렌 18, 벤젠 6, 스티렌 5, 부타디엔 4, 톨루엔 3, 평균 차액 산식 내 MTBE 2, IS-XL 2, 기타 31퍼센트">
       <span style="width:29.703%;background:#3779e9"></span>
       <span style="width:17.822%;background:#e9a73e"></span>
       <span style="width:5.941%;background:#21a480"></span>
@@ -564,14 +582,14 @@
       <div class="charttop">
         <strong>일별 가중 평균 차액 · 최근 평가 영업일 기준</strong>
         <div class="controls" data-chart="avg">
-          <button type="button" class="active" data-days="7">7영업일</button>
+          <button type="button" data-days="7">7영업일</button>
           <button type="button" data-days="30">30영업일</button>
-          <button type="button" data-days="90">90영업일</button>
+          <button type="button" class="active" data-days="90">90영업일</button>
         </div>
       </div>
 
       <div class="plot">
-        <canvas id="avgChart" role="img" aria-label="제품 가중 평균 납사 대비 차액"></canvas>
+        <canvas id="avgChart" role="img" aria-label="최근 90개 평가 영업일의 제품 가중 평균 납사 대비 차액"></canvas>
       </div>
 
       <div class="sub" id="avgStatus"></div>
@@ -606,14 +624,14 @@
       <div class="charttop">
         <strong>에틸렌 · 프로필렌 · 부타디엔 · 벤젠 · 스티렌</strong>
         <div class="controls" data-chart="spread">
-          <button type="button" class="active" data-days="7">7영업일</button>
+          <button type="button" data-days="7">7영업일</button>
           <button type="button" data-days="30">30영업일</button>
-          <button type="button" data-days="90">90영업일</button>
+          <button type="button" class="active" data-days="90">90영업일</button>
         </div>
       </div>
 
       <div class="plot">
-        <canvas id="spreadChart" role="img" aria-label="제품별 납사 대비 가격 차액과 에틸렌 250달러 참고선"></canvas>
+        <canvas id="spreadChart" role="img" aria-label="최근 90개 평가 영업일의 제품별 납사 대비 가격 차액과 에틸렌 250달러 참고선"></canvas>
       </div>
 
       <div class="legend" id="seriesLegend"></div>
@@ -647,17 +665,17 @@
         <h3 class="rising">상승 요인 · Bullish</h3>
         <strong>[공급 측면 / Supply Side]</strong>
         <ul>
-          <li>• 호르무즈 해협의 선박 안전 위협과 이란의 통항 제한이 지속됨에 따라 걸프산 원유·LPG의 선적 및 운송비 불확실성이 가격 하단을 지지함.</li>
-          <li>• 중국의 11월 이란산 LPG 수입이 8만8,000mt로 감소함에 따라 중동산 가용 물량이 제한되고 북아시아 도착 LPG의 공급 위험이 유지됨.</li>
-          <li>• 미국산 에틸렌의 아시아향 운임이 지역 간 가격차보다 높아 원거리 화물 유입이 제한됨에 따라 동북아 에틸렌 가격이 4일 반등함.</li>
-          <li>• 한국 크래커의 감산과 역내 설비 정비가 프로필렌·에틸렌의 즉시 인도 물량을 제약함에 따라 제품가격의 급락을 완화함.</li>
+          <li>호르무즈 해협의 선박 안전 위협과 이란의 통항 제한이 지속됨에 따라 걸프산 원유·LPG의 선적 및 운송비 불확실성이 가격 하단을 지지함.</li>
+          <li>중국의 11월 이란산 LPG 수입이 8만8,000mt로 감소함에 따라 중동산 가용 물량이 제한되고 북아시아 도착 LPG의 공급 위험이 유지됨.</li>
+          <li>미국산 에틸렌의 아시아향 운임이 지역 간 가격차보다 높아 원거리 화물 유입이 제한됨에 따라 동북아 에틸렌 가격이 4일 반등함.</li>
+          <li>한국 크래커의 감산과 역내 설비 정비가 프로필렌·에틸렌의 즉시 인도 물량을 제약함에 따라 제품가격의 급락을 완화함.</li>
         </ul>
 
         <strong>[수요 측면 / Demand Side]</strong>
         <ul>
-          <li>• 겨울철 난방·혼합용 LPG 재고 확보 수요가 유지됨에 따라 원유 하락에도 북아시아 프로판·부탄의 추가 하락 압력이 일부 완화됨.</li>
-          <li>• 납사가 LPG보다 혼합원료 크래커에 유리한 가격을 유지함에 따라 크래커의 납사 투입 수요가 지속되고 납사 가격 하단을 지지함.</li>
-          <li>• 중국의 일부 PE 수입 수요와 중동발 물류 제약이 역내 구매처의 대체 물량 확보 필요성을 유지함에 따라 PE 가격의 급격한 하락을 제한함.</li>
+          <li>겨울철 난방·혼합용 LPG 재고 확보 수요가 유지됨에 따라 원유 하락에도 북아시아 프로판·부탄의 추가 하락 압력이 일부 완화됨.</li>
+          <li>납사가 LPG보다 혼합원료 크래커에 유리한 가격을 유지함에 따라 크래커의 납사 투입 수요가 지속되고 납사 가격 하단을 지지함.</li>
+          <li>중국의 일부 PE 수입 수요와 중동발 물류 제약이 역내 구매처의 대체 물량 확보 필요성을 유지함에 따라 PE 가격의 급격한 하락을 제한함.</li>
         </ul>
       </div>
 
@@ -665,18 +683,17 @@
         <h3 class="falling">하락 요인 · Bearish</h3>
         <strong>[공급 측면 / Supply Side]</strong>
         <ul>
-          <li>• 중동 원유 수출이 전쟁 이전 수준의 약 90%까지 회복된 것으로 파악되고 미국 원유 재고도 증가함에 따라 해상 위험에도 원유 가격이 하락함.</li>
-          <li>• 인도산 납사 현물 판매와 서방 화물의 아시아 유입 가능성이 공급 여력을 높임에 따라 일본 도착 납사 가격이 $28/mt 하락함.</li>
-          <li>• 중국 부타디엔 재고가 전주보다 약 800mt 증가하고 동중국 스티렌 항만 재고도 약 2,500mt 늘어남에 따라 구매자의 긴급 조달 필요성이 줄어듦.</li>
-          <li>• 중국산 톨루엔 공급이 충분하고 동북아 IS-XL 공급이 수요를 웃돎에 따라 두 제품의 판매가격이 각각 $15/mt, $26/mt 하락함.</li>
+          <li>중동 원유 수출이 전쟁 이전 수준의 약 90%까지 회복된 것으로 파악되고 미국 원유 재고도 증가함에 따라 해상 위험에도 원유 가격이 하락함.</li>
+          <li>인도산 납사 현물 판매와 서방 화물의 아시아 유입 가능성이 공급 여력을 높임에 따라 일본 도착 납사 가격이 $28/mt 하락함.</li>
+          <li>중국 부타디엔 재고가 전주보다 약 800mt 증가하고 동중국 스티렌 항만 재고도 약 2,500mt 늘어남에 따라 구매자의 긴급 조달 필요성이 줄어듦.</li>
+          <li>중국산 톨루엔 공급이 충분하고 동북아 IS-XL 공급이 수요를 웃돎에 따라 두 제품의 판매가격이 각각 $15/mt, $26/mt 하락함.</li>
         </ul>
 
         <strong>[수요 측면 / Demand Side]</strong>
         <ul>
-          <li>• 원유·납사 하락과 차익 실현이 화학제품 구매자의 추가 가격 하락 기대를 키움에 따라 벤젠·스티렌·MTBE 현물 구매가 위축됨.</li>
-          <li>• 중국 휘발유 혼합용 MTBE 수요가 약하고 매수·매도 가격차가 좁혀지지 않음에 따라 싱가포르 FOB MTBE가 $27.84/mt 하락함.</li>
-          <li>• PE 생산마진이 낮고 가공업체가 연말 재고를 줄임에 따라 에틸렌 가격 상승분의 유도품 전가가 어려우며 PE 구매가 필요 물량 중심에 머묾.</li>
-          <li>• PP의 중국 내 구매가 둔화되고 합성고무 구매자도 가격 인하를 요구함에 따라 프로필렌·부타디엔의 추가 상승이 제약됨.</li>
+          <li>원유·납사 하락과 차익 실현이 화학제품 구매자의 추가 가격 하락 기대를 키움에 따라 벤젠·스티렌 현물 구매가 위축됨.</li>
+          <li>PE 생산마진이 낮고 가공업체가 연말 재고를 줄임에 따라 에틸렌 가격 상승분의 유도품 전가가 어려우며 PE 구매가 필요 물량 중심에 머묾.</li>
+          <li>PP의 중국 내 구매가 둔화되고 합성고무 구매자도 가격 인하를 요구함에 따라 프로필렌·부타디엔의 추가 상승이 제약됨.</li>
         </ul>
       </div>
     </div>
@@ -702,7 +719,6 @@
         <p>• <strong>Ethylene CFR NE Asia</strong> - 보합 : 원거리 화물의 유입 채산성이 낮아 즉시 인도 공급이 제한됨. PE 생산마진 악화로 추가 가격 인상은 어려움.</p>
         <p>• <strong>Propylene FOB Korea</strong> - 보합 : 한국발 현물 물량 제약이 가격 하단을 지지함. PP 구매 둔화와 대만 설비의 높은 가동률이 상승을 제한함.</p>
         <p>• <strong>Butadiene FOB Korea</strong> - 약보합 : 중국 재고 증가와 합성고무 구매 둔화가 가격에 하방 압력을 가함. 크래커 감산에 따른 공급 제한은 급락을 완화함.</p>
-        <p>• <strong>MTBE FOB Singapore</strong> - 약보합 : 중국 휘발유 혼합 수요 부진으로 구매 확대가 어려움. 부틸고무 원료 수요는 하락 폭을 일부 제한함.</p>
         <p>• <strong>Styrene FOB Korea</strong> - 약보합 : 동중국 항만 재고 증가와 선물가격 하락이 구매 지연을 유도함. 설비 가동 조정은 하락 폭을 제한함.</p>
         <p>• <strong>Benzene FOB Korea</strong> - 약보합 : 원유·납사 약세와 중국 선물 하락이 현물 구매를 늦춤. 동중국 재고 감소는 추가 하락을 일부 완화함.</p>
         <p>• <strong>Toluene FOB Korea</strong> - 약보합 : 중국산 공급이 충분한 반면 용제·혼합용 구매가 약함에 따라 판매자의 가격 인상 여력이 제한됨.</p>
@@ -721,10 +737,10 @@
     <div class="indicator-grid">
       <div class="chartcard mini">
         <h3>원유 벤치마크 · 최근 평가</h3>
-        <div class="sub">WTI Cushing 근월물 · Dated Brent · Dubai 근월물 | USD/bbl</div>
+        <div class="sub">WTI Cushing 근월물 · Dated Brent · Dubai 근월물 | USD/bbl · 최근 90개 평가 영업일</div>
 
         <div class="plot">
-          <canvas id="crudeChart" role="img" aria-label="원유 벤치마크 12월 3일과 4일 평가"></canvas>
+          <canvas id="crudeChart" role="img" aria-label="최근 90개 평가 영업일의 원유 벤치마크 가격"></canvas>
         </div>
 
         <p>12월 3일 대비 4일 WTI는 $1.21/b, Dated Brent는 $0.82/b, Dubai는 $3.31/b 하락함. 미국·유럽·아시아의 평가 지역과 시각이 서로 달라 하락 폭은 동일 시점의 가격 반응을 뜻하지 않음.</p>
@@ -732,10 +748,10 @@
 
       <div class="chartcard mini">
         <h3>호르무즈 해협 통항</h3>
-        <div class="sub">12월 2일과 3일 · 관측 및 추정 양방향 전체 통항 | 척/일</div>
+        <div class="sub">최근 90일 · 관측 및 추정 양방향 전체 통항 | 척/일</div>
 
         <div class="plot">
-          <canvas id="straitChart" role="img" aria-label="호르무즈 해협 12월 2일과 3일 양방향 전체 선박 통항"></canvas>
+          <canvas id="straitChart" role="img" aria-label="최근 90일의 호르무즈 해협 양방향 전체 선박 통항"></canvas>
         </div>
 
         <p>12월 3일 통항은 22척으로 수정 집계된 2일의 21척보다 1척 늘어남. 3일에는 14척이 걸프만으로 진입하고 8척이 빠져나감. 일부 선박은 위치 신호 없이 통항한 것으로 평가됨.</p>
@@ -767,7 +783,6 @@ const items=[
   ["Ethylene CFR NE Asia","AAOTM00",1170,20,"USD/mt","products","• 원거리 화물 유입이 제한될 우려로 판매자의 가격 방어력이 높아짐에 따라 동북아 에틸렌 $20/mt 상승함."],
   ["Propylene Poly Grade FOB Korea","AAUXJ00",1195,-5,"USD/mt","products","• 한국발 현물 공급은 제한적이나 PP 구매 둔화와 원유 약세가 우세해 한국 FOB 평가 $5/mt 하락함."],
   ["Butadiene FOB Korea","AAWWM00",1850,-10,"USD/mt","products","• 중국 재고 증가와 합성고무 업계의 가격 인하 요구로 구매가 둔화돼 한국 FOB 평가 $10/mt 하락함."],
-  ["MTBE FOB Singapore","PHALF11",849.57,-27.84,"USD/mt","products","• 휘발유 혼합용 구매가 약하고 매수·매도 가격차가 벌어져 싱가포르 FOB 평가 $27.84/mt 하락함."],
   ["Styrene FOB Korea · LC 90일","AAMFL00",1205,-20,"USD/mt","products","• 원료가격과 중국 선물이 하락하고 항만 재고가 증가함에 따라 지정 한국 FOB 평가 $20/mt 하락함."],
   ["Benzene FOB Korea","PHASM05",951.33,-29.67,"USD/mt","products","• 원유·납사 급락과 중국 선물 약세가 현물 구매를 지연시켜 한국 FOB 벤젠 $29.67/mt 하락함."],
   ["Toluene FOB Korea","PHASO05",897,-15,"USD/mt","products","• 중국산 공급이 충분한 반면 역내 구매가 약해 한국 FOB 톨루엔 $15/mt 하락함."],
@@ -1020,45 +1035,42 @@ try {
 
 for (const item of items) {
   const hasData=item.price!==null;
+  const card=document.createElement("article");
 
-  if (item.symbol!=="PHALF11") {
-    const card=document.createElement("article");
+  card.className=
+    "kpi "+
+    (hasData && item.change>0?"upmove":hasData && item.change<0?"downmove":"");
 
-    card.className=
-      "kpi "+
-      (hasData && item.change>0?"upmove":hasData && item.change<0?"downmove":"");
+  const cls=
+    !hasData || item.change===0?"unchanged":
+    item.change>0?"rising":
+    "falling";
 
-    const cls=
-      !hasData || item.change===0?"unchanged":
-      item.change>0?"rising":
-      "falling";
+  const spread=(item.group==="products" && hasData && Number.isFinite(naphtha))
+    ? `<div class="spread-badge">스프레드 : ${
+        item.price-naphtha>=0 ? "+" : "-"
+      }$${fmt(Math.abs(item.price-naphtha))}</div>`
+    : "";
 
-    const spread=(item.group==="products" && hasData && Number.isFinite(naphtha))
-      ? `<div class="spread-badge">스프레드 : ${
-          item.price-naphtha>=0 ? "+" : "-"
-        }$${fmt(Math.abs(item.price-naphtha))}</div>`
-      : "";
+  const deltaHtml=hasData && item.change!==null
+    ? `${changeText(item)} (${signed(item.pct)}%)`
+    : "";
 
-    const deltaHtml=hasData && item.change!==null
-      ? `${changeText(item)} (${signed(item.pct)}%)`
-      : "";
+  card.innerHTML=`
+    <div class="name">${item.name}</div>
+    <div class="price">${priceText(item)}</div>
+    <div class="delta ${cls}">${deltaHtml}</div>
+    ${spread}
+    <span class="symbol">${item.symbol} · ${item.unit}</span>
+  `;
 
-    card.innerHTML=`
-      <div class="name">${item.name}</div>
-      <div class="price">${priceText(item)}</div>
-      <div class="delta ${cls}">${deltaHtml}</div>
-      ${spread}
-      <span class="symbol">${item.symbol} · ${item.unit}</span>
-    `;
-
-    document.getElementById(
-      item.group==="raw"
-        ? "rawCards"
-        : item.group==="products"
-          ? "productCards"
-          : "polymerCards"
-    ).appendChild(card);
-  }
+  document.getElementById(
+    item.group==="raw"
+      ? "rawCards"
+      : item.group==="products"
+        ? "productCards"
+        : "polymerCards"
+  ).appendChild(card);
 
   const summary=document.createElement("div");
   summary.className="market-item";
@@ -1090,10 +1102,12 @@ const active=new Set(series.map(entry=>entry.key));
 for (const entry of series) {
   const label=document.createElement("label");
   const box=document.createElement("input");
-  const dot=document.createElement("i");
+  const square=document.createElement("i");
+  const name=document.createElement("span");
 
   box.type="checkbox";
   box.checked=true;
+  box.setAttribute("aria-label",`${entry.name} 차트 표시`);
 
   box.addEventListener("change",()=>{
     if (box.checked) active.add(entry.key);
@@ -1101,14 +1115,17 @@ for (const entry of series) {
     render();
   });
 
-  dot.className="dot";
-  dot.style.background=entry.color;
+  square.className="legend-square";
+  square.style.color=entry.color;
+  name.className="legend-name";
+  name.style.color=entry.color;
+  name.textContent=entry.name;
 
-  label.append(box,dot,document.createTextNode(entry.name));
+  label.append(box,square,name);
   document.getElementById("seriesLegend").appendChild(label);
 }
 
-const periods={avg:7,spread:7};
+const periods={avg:90,spread:90};
 
 function setup(id) {
   const canvas=document.getElementById(id);
