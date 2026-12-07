@@ -1,5 +1,19 @@
 [
   {
+    "id": "user-1796686435203",
+    "title": "PLATTS 일간 보고 | 2026-12-07",
+    "category": "daily",
+    "date": "2026-12-08",
+    "provider": "PLATTS",
+    "summary": "납사 상승·에틸렌 및 프로필렌 하락으로 가중 차액 축소 · 방향족은 차별화",
+    "tags": [
+      "석유화학",
+      "시황"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-08_PLATTS_일간_보고___2026-12-07.html"
+  },
+  {
     "id": "user-1796602022226",
     "title": "PLATTS 일간 보고 | 2026-12-04",
     "category": "daily",
