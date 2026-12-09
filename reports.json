@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1796780728344",
+    "title": "PLATTS 일간 보고 | 2026-12-08",
+    "category": "daily",
+    "date": "2026-12-09",
+    "provider": "PLATTS",
+    "summary": "납사 하락에 가중 차액 확대 · 에틸렌·프로필렌 보합, 방향족·PE 약세",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-09_PLATTS_일간_보고___2026-12-08.html"
+  },
+  {
     "id": "user-1796689175222",
     "title": "PLATTS 일간 보고 | 2026-12-07",
     "category": "daily",
@@ -91,20 +112,6 @@
     "filePath": "./reports/daily/2026-12-01_PLATTS_일간_보고___2026-11-30.html"
   },
   {
-    "id": "user-1796366337720",
-    "title": "PLATTS 일간 보고 | 2026-11-27",
-    "category": "daily",
-    "date": "2026-11-30",
-    "provider": "PLATTS",
-    "summary": "중동 공급 위험에 원유·LPG·방향족 반등 · 납사 상승으로 가중 차액 소폭 축소",
-    "tags": [
-      "석유화학",
-      "시황"
-    ],
-    "author": "PLATTS",
-    "filePath": "./reports/daily/2026-11-30_PLATTS_일간_보고___2026-11-27.html"
-  },
-  {
     "id": "user-1796366679714",
     "title": "PLATTS 일간 보고 | 2026-12-01",
     "category": "daily",
@@ -117,6 +124,20 @@
     ],
     "author": "PLATTS",
     "filePath": "./reports/daily/2026-11-30_PLATTS_일간_보고___2026-12-01.html"
+  },
+  {
+    "id": "user-1796366337720",
+    "title": "PLATTS 일간 보고 | 2026-11-27",
+    "category": "daily",
+    "date": "2026-11-30",
+    "provider": "PLATTS",
+    "summary": "중동 공급 위험에 원유·LPG·방향족 반등 · 납사 상승으로 가중 차액 소폭 축소",
+    "tags": [
+      "석유화학",
+      "시황"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-11-30_PLATTS_일간_보고___2026-11-27.html"
   },
   {
     "id": "user-1796367383542",
@@ -406,6 +427,20 @@
     "filePath": "./reports/daily/2026-11-06_PLATTS_일간_보고___2026-11-05.html"
   },
   {
+    "id": "user-1793919981325",
+    "title": "PLATTS 일간 보고 | 2026-11-04",
+    "category": "daily",
+    "date": "2026-11-05",
+    "provider": "PLATTS",
+    "summary": "국제유가 급락 속 에틸렌 강세·방향족 약세",
+    "tags": [
+      "납사",
+      "에틸렌"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-11-05_PLATTS_일간_보고___2026-11-04.html"
+  },
+  {
     "id": "gh-b40e01f6cd0b",
     "title": "아시아 원유·석유화학 데일리 시황",
     "category": "daily",
@@ -440,41 +475,6 @@
     ],
     "author": "석유화학시황팀",
     "filePath": "./reports/daily/2026-11-05_2026-11-05_데일리_리포트_TEST_가영.html"
-  },
-  {
-    "id": "user-1793919981325",
-    "title": "PLATTS 일간 보고 | 2026-11-04",
-    "category": "daily",
-    "date": "2026-11-05",
-    "provider": "PLATTS",
-    "summary": "국제유가 급락 속 에틸렌 강세·방향족 약세",
-    "tags": [
-      "납사",
-      "에틸렌"
-    ],
-    "author": "PLATTS",
-    "filePath": "./reports/daily/2026-11-05_PLATTS_일간_보고___2026-11-04.html"
-  },
-  {
-    "id": "user-1793607952523",
-    "title": "PLATTS 일간 보고 | 2026-10-30",
-    "category": "daily",
-    "date": "2026-11-02",
-    "provider": "PLATTS",
-    "summary": "원유·납사 동반 상승 속 부타디엔 강세 확대, 에틸렌 채산성은 재차 악화",
-    "tags": [
-      "일간",
-      "시장보고",
-      "원유",
-      "납사",
-      "에틸렌",
-      "프로필렌",
-      "벤젠",
-      "스티렌",
-      "제품"
-    ],
-    "author": "PLATTS",
-    "filePath": "./reports/daily/2026-11-02_PLATTS_일간_보고___2026-10-30.html"
   },
   {
     "id": "user-1793660329402",
@@ -516,6 +516,27 @@
     ],
     "author": "PLATTS",
     "filePath": "./reports/weekly/2026-11-02_PLATTS_아시아_원유_석유화학_주간_보고___2026-10-26___2026-11-01.html"
+  },
+  {
+    "id": "user-1793607952523",
+    "title": "PLATTS 일간 보고 | 2026-10-30",
+    "category": "daily",
+    "date": "2026-11-02",
+    "provider": "PLATTS",
+    "summary": "원유·납사 동반 상승 속 부타디엔 강세 확대, 에틸렌 채산성은 재차 악화",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-11-02_PLATTS_일간_보고___2026-10-30.html"
   },
   {
     "id": "user-1793343842332",
@@ -560,24 +581,6 @@
     "filePath": "./reports/daily/2026-10-30_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-29.html"
   },
   {
-    "id": "gh-b027581b7a99",
-    "title": "아시아 원유·석유화학 데일리 시황 | 2026-10-28",
-    "category": "daily",
-    "date": "2026-10-29",
-    "provider": "기타",
-    "summary": "WTI와 Dated Brent는 상승한 반면 두바이와 일본 도착 나프타는 하락하였습니다. 에틸렌·프로필렌·부타디엔·PX와 HDPE 필름·PP 라피아는 상승세를 기록하였으나 MTBE·스티렌·벤젠은 약세를 보였습니다. 공급 차질과 물류비가 가격 하단을 지지하는 가운데, 제품별 원가 전가력과 수요 회복 속도의 격차가 확대된 것으로 판단됩니다.",
-    "tags": [
-      "원유",
-      "나프타",
-      "에틸렌",
-      "프로필렌",
-      "부타디엔",
-      "벤젠"
-    ],
-    "author": "석유화학시황팀",
-    "filePath": "./reports/daily/2026-10-29_2026_10_28_PLATTS_AI_일간_보고서.html"
-  },
-  {
     "id": "user-1793338663008",
     "title": "PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-28",
     "category": "daily",
@@ -599,6 +602,24 @@
     "filePath": "./reports/daily/2026-10-29_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-28.html"
   },
   {
+    "id": "gh-b027581b7a99",
+    "title": "아시아 원유·석유화학 데일리 시황 | 2026-10-28",
+    "category": "daily",
+    "date": "2026-10-29",
+    "provider": "기타",
+    "summary": "WTI와 Dated Brent는 상승한 반면 두바이와 일본 도착 나프타는 하락하였습니다. 에틸렌·프로필렌·부타디엔·PX와 HDPE 필름·PP 라피아는 상승세를 기록하였으나 MTBE·스티렌·벤젠은 약세를 보였습니다. 공급 차질과 물류비가 가격 하단을 지지하는 가운데, 제품별 원가 전가력과 수요 회복 속도의 격차가 확대된 것으로 판단됩니다.",
+    "tags": [
+      "원유",
+      "나프타",
+      "에틸렌",
+      "프로필렌",
+      "부타디엔",
+      "벤젠"
+    ],
+    "author": "석유화학시황팀",
+    "filePath": "./reports/daily/2026-10-29_2026_10_28_PLATTS_AI_일간_보고서.html"
+  },
+  {
     "id": "gh-a68c5d36438a",
     "title": "아시아 원유·석유화학 데일리 시황",
     "category": "daily",
@@ -615,6 +636,27 @@
     ],
     "author": "PLATTS",
     "filePath": "./reports/daily/2026-10-29_아시아_원유_석유화학_데일리_시황.html"
+  },
+  {
+    "id": "user-1793165806142",
+    "title": "PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-27",
+    "category": "daily",
+    "date": "2026-10-28",
+    "provider": "PLATTS",
+    "summary": "원유 종가 하락에도 아시아 원료·기초유분 강세…다운스트림 가격 전가력은 제한",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-10-28_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-27.html"
   },
   {
     "id": "gh-3ea8ea0b423a",
@@ -653,25 +695,23 @@
     "filePath": "./reports/daily/2026-10-28_2026_10_27_일간_보고서.html"
   },
   {
-    "id": "user-1793165806142",
-    "title": "PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-27",
-    "category": "daily",
-    "date": "2026-10-28",
+    "id": "user-1793339113295",
+    "title": "중동 지정학 리스크와 석유화학산업 영향 | 2026-10-27",
+    "category": "special",
+    "date": "2026-10-27",
     "provider": "PLATTS",
-    "summary": "원유 종가 하락에도 아시아 원료·기초유분 강세…다운스트림 가격 전가력은 제한",
+    "summary": "미국·이란 전쟁 및 후티 관련 홍해 위험에 따른 공급망 변화와 영업전략의 재설계",
     "tags": [
-      "일간",
-      "시장보고",
-      "원유",
-      "납사",
-      "에틸렌",
-      "프로필렌",
-      "벤젠",
-      "스티렌",
-      "제품"
+      "중동분쟁",
+      "미국",
+      "이란",
+      "호르무즈",
+      "후티",
+      "물류",
+      "국제정세"
     ],
     "author": "PLATTS",
-    "filePath": "./reports/daily/2026-10-28_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-27.html"
+    "filePath": "./reports/special/2026-10-27_중동_지정학_리스크와_석유화학산업_영향___2026-10-27.html"
   },
   {
     "id": "gh-b1dcba39b11f",
@@ -706,25 +746,6 @@
     ],
     "author": "석유화학시황팀",
     "filePath": "./reports/special/2026-10-27_중동_지정학_리스크와_석유화학산업_영향_2026_10_27_.html"
-  },
-  {
-    "id": "user-1793339113295",
-    "title": "중동 지정학 리스크와 석유화학산업 영향 | 2026-10-27",
-    "category": "special",
-    "date": "2026-10-27",
-    "provider": "PLATTS",
-    "summary": "미국·이란 전쟁 및 후티 관련 홍해 위험에 따른 공급망 변화와 영업전략의 재설계",
-    "tags": [
-      "중동분쟁",
-      "미국",
-      "이란",
-      "호르무즈",
-      "후티",
-      "물류",
-      "국제정세"
-    ],
-    "author": "PLATTS",
-    "filePath": "./reports/special/2026-10-27_중동_지정학_리스크와_석유화학산업_영향___2026-10-27.html"
   },
   {
     "id": "gh-47cfe2ee0775",
