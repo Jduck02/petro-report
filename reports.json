@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1796776887515",
+    "title": "PLATTS 일간 보고 | 2026-12-08",
+    "category": "daily",
+    "date": "2026-12-09",
+    "provider": "PLATTS",
+    "summary": "납사 하락에 가중 차액 확대 · 벤젠 강세와 방향족·PE 약세 분화",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-09_PLATTS_일간_보고___2026-12-08.html"
+  },
+  {
     "id": "user-1796689175222",
     "title": "PLATTS 일간 보고 | 2026-12-07",
     "category": "daily",
