@@ -549,7 +549,7 @@
                   </a>
                 </div>
               </div>
-              <input type="password" id="ghPatInput" placeholder="ghp_xxxxxxxxxxxx (작성 권한 토큰)" class="w-full bg-[#0B0B0D] border border-[#2E2E35] rounded-xl px-3 py-2 text-xs text-[#F4EFE6] focus:outline-none focus:border-[#FF6A00] font-mono">
+              <input type="password" id="ghPatInput" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx 또는 github_pat_xxxx (작성 권한 토큰)" class="w-full bg-[#0B0B0D] border border-[#2E2E35] rounded-xl px-3 py-2 text-xs text-[#F4EFE6] focus:outline-none focus:border-[#FF6A00] font-mono">
               <p class="gpic-notice-box text-[11px] text-[#D4CFC5] leading-relaxed bg-[#0B0B0D]/80 p-2.5 rounded-xl border border-[#2E2E35]">
                 💡 <b>다른 사람의 핸드폰이나 새 컴퓨터에서 작성하시나요?</b> 관리자가 공유한 <b>[모바일/팀원 작성 링크]</b>로 접속하셨으면 이미 권한이 등록되어 있습니다. 등록되어 있지 않아도 아래 <span class="text-[#FF6A00] font-bold">[🚀 중앙 보관소에 발행]</span>을 누르면 1회 인증 후 모든 기기에 즉시 저장됩니다!
               </p>
@@ -766,10 +766,24 @@
               🔑 토큰 1초 발급 바로가기 ↗
             </a>
           </div>
-          <input type="password" id="syncPatInput" placeholder="ghp_xxxxxxxxxxxx" class="w-full bg-[#0B0B0D] border border-[#2E2E35] rounded-xl px-3.5 py-2 text-xs text-[#F4EFE6] focus:outline-none focus:border-[#FF6A00] font-mono">
+          <div class="flex items-center gap-1.5">
+            <input type="password" id="syncPatInput" autocomplete="new-password" spellcheck="false" placeholder="ghp_xxxxxxxxxxxx 또는 github_pat_xxxx" class="flex-1 bg-[#0B0B0D] border border-[#2E2E35] rounded-xl px-3.5 py-2 text-xs text-[#F4EFE6] focus:outline-none focus:border-[#FF6A00] font-mono">
+            <button type="button" id="btnToggleSyncPat" onclick="toggleSyncPatVisibility()" title="토큰 표시/숨기기" class="gpic-sec-btn px-2.5 py-2 rounded-xl bg-[#0B0B0D] hover:bg-[#2A2A30] text-[#D4CFC5] text-xs font-semibold border border-[#2E2E35] shrink-0">
+              👁️
+            </button>
+            <button type="button" onclick="clearSavedSyncPat()" title="기존 저장 토큰 비우기" class="gpic-sec-btn px-2.5 py-2 rounded-xl bg-[#0B0B0D] hover:bg-[#2A2A30] text-[#D4CFC5] text-xs font-semibold border border-[#2E2E35] shrink-0">
+              지우기
+            </button>
+            <button type="button" onclick="verifySyncPat()" title="토큰 유효성 확인" class="gpic-sec-btn px-2.5 py-2 rounded-xl bg-[#0B0B0D] hover:bg-[#2A2A30] text-[#FFB000] text-xs font-bold border border-[#2E2E35] shrink-0">
+              확인
+            </button>
+          </div>
+          <p class="gpic-ink-sub text-[10px] text-[#8E8980] mt-1">
+            * 기존 만료 토큰이 자동 입력된 경우 <b>[지우기]</b> 후 새 토큰(<code>ghp_...</code> 또는 <code>github_pat_...</code>)을 붙여넣어 주세요.
+          </p>
         </div>
 
-        <div id="syncProgressStatus" class="gpic-accent-text text-xs text-[#FFB000] font-mono min-h-4"></div>
+        <div id="syncProgressStatus" class="gpic-accent-text text-xs text-[#FFB000] font-mono min-h-4 break-all"></div>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#2C2C32]">
           <button onclick="closeSyncModal()" class="gpic-sec-btn px-4 py-2 rounded-xl bg-[#0B0B0D] hover:bg-[#2A2A30] text-[#D4CFC5] text-xs font-semibold transition border border-[#2E2E35]">
@@ -794,7 +808,7 @@
   </footer>
 
   <script>
-    const INITIAL_REPORTS = [{"id":"user-1795046523159","title":"PLATTS 일간 보고 | 2026-11-18","category":"daily","date":"2026-11-19","provider":"PLATTS","summary":"원유·방향족·폴리머 동반 하락 · 납사 약세에도 여천NCC 가중 차액 소폭 축소","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-19_PLATTS_일간_보고___2026-11-18.html"},{"id":"user-1794962735795","title":"PLATTS 일간 보고 | 2026-11-17","category":"daily","date":"2026-11-18","provider":"PLATTS","summary":"납사 급락에 여천NCC 가중 차액 확대 · 방향족·MTBE 약세와 유도품 구매 둔화","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-18_PLATTS_일간_보고___2026-11-17.html"},{"id":"user-1794875371541","title":"PLATTS 일간 보고 | 2026-11-16","category":"daily","date":"2026-11-17","provider":"PLATTS","summary":"납사 급락에 여천NCC 가중 차액 확대 · 에틸렌 보합, 프로필렌·PX·LPG 약세","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-17_PLATTS_일간_보고___2026-11-16.html"},{"id":"user-1794784712531","title":"PLATTS 일간 보고 | 2026-11-13","category":"daily","date":"2026-11-16","provider":"PLATTS","summary":"납사·LPG 상승에도 프로필렌 하락 · 여천NCC 가중 차액 소폭 축소","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-16_PLATTS_일간_보고___2026-11-13.html"},{"id":"user-1794546650559","title":"PLATTS 일간 보고 | 2026-11-12","category":"daily","date":"2026-11-13","provider":"PLATTS","summary":"납사 상승에 여천NCC 가중 차액 축소 · 스티렌 강세와 프로필렌 공급 증가","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-13_PLATTS_일간_보고___2026-11-12.html"},{"id":"user-1794525281105","title":"PLATTS 일간 보고 | 2026-11-11","category":"daily","date":"2026-11-12","provider":"PLATTS","summary":"원유·방향족 반등에도 프로필렌·PP 약세 · 여천NCC 가중 차액 소폭 축소","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-12_PLATTS_일간_보고___2026-11-11.html"},{"id":"user-1794382198447","title":"PLATTS 일간 보고 | 2026-11-10","category":"daily","date":"2026-11-11","provider":"PLATTS","summary":"원유·납사 급락에도 에틸렌 보합 · 여천NCC 가중 차액 확대","tags":["일간 #시장보고 #원유 #납사 #에틸렌 #프로필렌 #벤젠 #스티렌 #제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-11_PLATTS_일간_보고___2026-11-10.html"},{"id":"user-1794295567782","title":"PLATTS 일간 보고 | 2026-11-09","category":"daily","date":"2026-11-10","provider":"PLATTS","summary":"PLATTS 일간 보고 | 2026-11-09","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-10_PLATTS_일간_보고___2026-11-09.html"},{"id":"user-1794212930760","title":"PLATTS 일간 보고 | 2026-11-06","category":"daily","date":"2026-11-09","provider":"PLATTS","summary":"납사 반등에 여천NCC 지정 가중 차액 축소 · LPG·MTBE 상승, 프로필렌·PP 약세","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-09_PLATTS_일간_보고___2026-11-06.html"},{"id":"user-1793924655884","title":"PLATTS 일간 보고 | 2026-11-05","category":"daily","date":"2026-11-06","provider":"PLATTS","summary":"납사 급락에 생산 가중 차액 확대 · 방향족·스티렌은 하락","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-06_PLATTS_일간_보고___2026-11-05.html"},{"id":"user-1793919981325","title":"PLATTS 일간 보고 | 2026-11-04","category":"daily","date":"2026-11-05","provider":"PLATTS","summary":"국제유가 급락 속 에틸렌 강세·방향족 약세","tags":["납사","에틸렌"],"author":"PLATTS","filePath":"./reports/daily/2026-11-05_PLATTS_일간_보고___2026-11-04.html"},{"id":"user-1793660329402","title":"PLATTS 아시아 원유·석유화학 월간 보고 | 2026년 10월","category":"monthly","date":"2026-11-02","provider":"PLATTS","summary":"원료·물류비 급등이 석유화학 가격을 끌어올렸으나, 최종 수요와 제조 마진 회복은 제한","tags":["월간","납사","에틸렌","프로필렌","벤젠","스타이렌","톨루엔","자일렌"],"author":"PLATTS","filePath":"./reports/monthly/2026-11-02_PLATTS_아시아_원유_석유화학_월간_보고___2026년_10월.html"},{"id":"user-1793608291836","title":"PLATTS 아시아 원유·석유화학 주간 보고 | 2026-10-26 ~ 2026-11-01","category":"weekly","date":"2026-11-02","provider":"PLATTS","summary":"나프타·LPG 조달비 상승과 부타디엔 공급 부족…PE·PP 가격 상승에도 수익성 개선은 제한","tags":["주간","위클리","납사","에틸렌","프로필렌","벤젠","스타이렌","톨루엔","자일렌"],"author":"PLATTS","filePath":"./reports/weekly/2026-11-02_PLATTS_아시아_원유_석유화학_주간_보고___2026-10-26___2026-11-01.html"},{"id":"user-1793607952523","title":"PLATTS 일간 보고 | 2026-10-30","category":"daily","date":"2026-11-02","provider":"PLATTS","summary":"원유·납사 동반 상승 속 부타디엔 강세 확대, 에틸렌 채산성은 재차 악화","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-02_PLATTS_일간_보고___2026-10-30.html"},{"id":"user-1793343842332","title":"ICIS 일간 보고 | 2026-10-29","category":"daily","date":"2026-10-30","provider":"ICIS","summary":"아시아 및 미주 석유화학 시장은 올레핀과 톨루엔·자일렌이 공급 타이트 및 원가 지지로 강보합세를 보인 반면, 벤젠과 스타이렌은 수요 둔화로 조정세를 나타내며 품목·지역별 차별화 양상을 보임.","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"ICIS","filePath":"./reports/daily/2026-10-30_ICIS_일간_보고___2026-10-29.html"},{"id":"user-1793338875714","title":"PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-29","category":"daily","date":"2026-10-30","provider":"PLATTS","summary":"원유 현물 약세와 납사·에틸렌 강세가 교차하며 크래커 채산성 압박 지속","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-10-30_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-29.html"},{"id":"user-1793338663008","title":"PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-28","category":"daily","date":"2026-10-29","provider":"PLATTS","summary":"미국 원유·브렌트 상승과 두바이·나프타 하락 속, 아시아 기초유분·수지 가격 차별화","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-10-29_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-28.html"},{"id":"user-1793165806142","title":"PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-27","category":"daily","date":"2026-10-28","provider":"PLATTS","summary":"원유 종가 하락에도 아시아 원료·기초유분 강세…다운스트림 가격 전가력은 제한","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-10-28_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-27.html"},{"id":"user-1793339113295","title":"중동 지정학 리스크와 석유화학산업 영향 | 2026-10-27","category":"special","date":"2026-10-27","provider":"PLATTS","summary":"미국·이란 전쟁 및 후티 관련 홍해 위험에 따른 공급망 변화와 영업전략의 재설계","tags":["중동분쟁","미국","이란","호르무즈","후티","물류","국제정세"],"author":"PLATTS","filePath":"./reports/special/2026-10-27_중동_지정학_리스크와_석유화학산업_영향___2026-10-27.html"},{"id":"user-1793338273493","title":"PLATTS 아시아 원유·석유화학 주간 보고 | 2026-10-19 ~ 2026-10-25","category":"weekly","date":"2026-10-26","provider":"PLATTS","summary":"원료 가격 상승보다 빠른 수익성 악화…부타디엔 강세와 PE·PP 가격 전가력 저하가 핵심","tags":["주간","위클리","납사","에틸렌","프로필렌","벤젠","스타이렌","톨루엔","자일렌"],"author":"PLATTS","filePath":"./reports/weekly/2026-10-26_PLATTS_아시아_원유_석유화학_주간_보고___2026-10-19___2026-10-25.html"},{"id":"plattsai-daily-2026-10-26","title":"아시아 원유·석유화학 데일리 시황 | 2026-10-26","category":"daily","date":"2026-10-26","provider":"PLATTS","summary":"원유·원료 변동성 확대 속 주요 제품 차별화, 하류 유도품의 원가 전가는 제한적. 나프타와 LPG 등 원료가는 강세를 이어갔으나 원유는 유종별 혼조세를 보였습니다. 스프레드 및 설비 동향 분석.","tags":["원유","나프타","에틸렌","LPG","CFR NEA","FOB Korea"],"author":"PlattsAI Intelligence","filePath":"./reports/daily/2026-10-26_아시아_원유석유화학_데일리_시황_2026-10-26.html"},{"id":"petrochem-weekly-2026-42w","title":"아시아 원유·석유화학 주간 시황 및 차주 전망 (Asia Crude & Petrochemical Weekly Market Report & Outlook)","category":"weekly","date":"2026-10-23","provider":"PLATTS","summary":"유가 폭등 및 공급 타이트로 아시아 석유화학 원가 부담 극대화. ICE Brent $114/b 돌파 및 일본 나프타 $1,030/mt 달성으로 NCC 에틸렌 마진 마이너스 대폭 확대. 차주 수급 및 BEP 마진 체인 분석.","tags":["원유","나프타","에틸렌","부타디엔","PX","BEP분석","주간전망"],"author":"PlattsAI Petrochemical Intelligence Group","filePath":"./reports/weekly/2026-10-23_아시아_원유석유화학_주간_시황_및_차주_전망_asia_crude_petrochemical_.html"},{"id":"special-ncc-vs-ecc-2026","title":"[기획] 2026 하반기 글로벌 NCC vs 미국·중동 ECC 원가 경쟁력 및 에탄 크래커 영향 분석","category":"special","date":"2026-10-18","provider":"기타","summary":"고유가($100+/b) 국면에서 아시아 나프타 분해설비(NCC)와 북미 에탄 분해설비(ECC) 간의 톤당 에틸렌 생산 현금원가 스프레드가 $450/mt 이상으로 확대됨에 따른 아시아 석화사 대응 전략.","tags":["스페셜기획","NCC","ECC","원가경쟁력","에탄크래커","마진분석"],"author":"전략기획팀","filePath":"./reports/special/2026-10-18_기획_2026_하반기_글로벌_ncc_vs_미국중동_ecc_원가_경쟁력_및_에탄_크래커_영향.html"}];
+    const INITIAL_REPORTS = [{"id":"user-1796689175222","title":"PLATTS 일간 보고 | 2026-12-07","category":"daily","date":"2026-12-08","provider":"PLATTS","summary":"납사 상승·에틸렌 및 프로필렌 하락으로 여천NCC 가중 차액 축소","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-12-08_PLATTS_일간_보고___2026-12-07.html"},{"id":"user-1796602022226","title":"PLATTS 일간 보고 | 2026-12-04","category":"daily","date":"2026-12-07","provider":"PLATTS","summary":"원유·납사 동반 하락에 가중 차액 확대 · 에틸렌 반등에도 방향족 약세","tags":["석유화학","시황"],"author":"PLATTS","filePath":"./reports/daily/2026-12-07_PLATTS_일간_보고___2026-12-04.html"},{"id":"user-1796364644047","title":"PLATTS 일간 보고 | 2026-12-03","category":"daily","date":"2026-12-04","provider":"PLATTS","summary":"에틸렌 급락·납사 소폭 상승으로 가중 차액 축소 · 원유·LPG 하락, MTBE 상승","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-12-04_PLATTS_일간_보고___2026-12-03.html"},{"id":"user-1796367180819","title":"PLATTS 일간 보고 | 2026-12-01","category":"daily","date":"2026-12-02","provider":"PLATTS","summary":"납사 하락에 가중 차액 확대 · WTI·Dated Brent 상승, Dubai·북아시아 LPG 약세","tags":["석유화학","시황"],"author":"PLATTS","filePath":"./reports/daily/2026-12-02_PLATTS_일간_보고___2026-12-01.html"},{"id":"user-1796087744085","title":"PLATTS 일간 보고 | 2026-11-30","category":"daily","date":"2026-12-01","provider":"PLATTS","summary":"원유·방향족 약세에 가중 차액 소폭 축소 · 에틸렌 보합, MTBE 하락","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-12-01_PLATTS_일간_보고___2026-11-30.html"},{"id":"user-1796366337720","title":"PLATTS 일간 보고 | 2026-11-27","category":"daily","date":"2026-11-30","provider":"PLATTS","summary":"중동 공급 위험에 원유·LPG·방향족 반등 · 납사 상승으로 가중 차액 소폭 축소","tags":["석유화학","시황"],"author":"PLATTS","filePath":"./reports/daily/2026-11-30_PLATTS_일간_보고___2026-11-27.html"},{"id":"user-1796366679714","title":"PLATTS 일간 보고 | 2026-12-01","category":"daily","date":"2026-11-30","provider":"PLATTS","summary":"납사 하락에 가중 차액 확대 · WTI·Dated Brent 상승, Dubai·북아시아 LPG 약세","tags":["석유화학","시황"],"author":"PLATTS","filePath":"./reports/daily/2026-11-30_PLATTS_일간_보고___2026-12-01.html"},{"id":"user-1796367383542","title":"PLATTS 일간 보고 | 2026-11-26","category":"daily","date":"2026-11-27","provider":"PLATTS","summary":"원유·납사 반등, 제품가격 전가 제한으로 가중 차액 축소","tags":["석유화학","시황"],"author":"PLATTS","filePath":"./reports/daily/2026-11-27_PLATTS_일간_보고___2026-11-26.html"},{"id":"user-1795651317225","title":"PLATTS 일간 보고 | 2026-11-25","category":"daily","date":"2026-11-26","provider":"PLATTS","summary":"납사 반등과 에틸렌 약세로 가중 차액 축소 · 원유 상승에도 유도품 구매 관망","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-26_PLATTS_일간_보고___2026-11-25.html"},{"id":"user-1795564080795","title":"PLATTS 일간 보고 | 2026-11-24","category":"daily","date":"2026-11-25","provider":"PLATTS","summary":"납사·제품 동반 하락에도 가중 차액 소폭 확대 · WTI·Brent 반등, Dubai 약세","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-25_PLATTS_일간_보고___2026-11-24.html"},{"id":"user-1795479226997","title":"PLATTS 일간 보고 | 2026-11-23","category":"daily","date":"2026-11-24","provider":"PLATTS","summary":"원유·에틸렌·방향족 약세, LPG 상승 · 지정 가중 차액 축소","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-24_PLATTS_일간_보고___2026-11-23.html"},{"id":"user-1795390558878","title":"PLATTS 일간 보고 | 2026-11-20","category":"daily","date":"2026-11-23","provider":"PLATTS","summary":"납사 하락에도 프로필렌 급락으로 가중 차액 축소 · LPG 강세와 에틸렌 공급 제한 지속","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-23_PLATTS_일간_보고___2026-11-20.html"},{"id":"user-1795046523159","title":"PLATTS 일간 보고 | 2026-11-18","category":"daily","date":"2026-11-19","provider":"PLATTS","summary":"원유·방향족·폴리머 동반 하락 · 납사 약세에도 여천NCC 가중 차액 소폭 축소","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-19_PLATTS_일간_보고___2026-11-18.html"},{"id":"user-1794962735795","title":"PLATTS 일간 보고 | 2026-11-17","category":"daily","date":"2026-11-18","provider":"PLATTS","summary":"납사 급락에 여천NCC 가중 차액 확대 · 방향족·MTBE 약세와 유도품 구매 둔화","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-18_PLATTS_일간_보고___2026-11-17.html"},{"id":"user-1794875371541","title":"PLATTS 일간 보고 | 2026-11-16","category":"daily","date":"2026-11-17","provider":"PLATTS","summary":"납사 급락에 여천NCC 가중 차액 확대 · 에틸렌 보합, 프로필렌·PX·LPG 약세","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-17_PLATTS_일간_보고___2026-11-16.html"},{"id":"user-1794784712531","title":"PLATTS 일간 보고 | 2026-11-13","category":"daily","date":"2026-11-16","provider":"PLATTS","summary":"납사·LPG 상승에도 프로필렌 하락 · 여천NCC 가중 차액 소폭 축소","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-16_PLATTS_일간_보고___2026-11-13.html"},{"id":"user-1794546650559","title":"PLATTS 일간 보고 | 2026-11-12","category":"daily","date":"2026-11-13","provider":"PLATTS","summary":"납사 상승에 여천NCC 가중 차액 축소 · 스티렌 강세와 프로필렌 공급 증가","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-13_PLATTS_일간_보고___2026-11-12.html"},{"id":"user-1794525281105","title":"PLATTS 일간 보고 | 2026-11-11","category":"daily","date":"2026-11-12","provider":"PLATTS","summary":"원유·방향족 반등에도 프로필렌·PP 약세 · 여천NCC 가중 차액 소폭 축소","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-12_PLATTS_일간_보고___2026-11-11.html"},{"id":"user-1794382198447","title":"PLATTS 일간 보고 | 2026-11-10","category":"daily","date":"2026-11-11","provider":"PLATTS","summary":"원유·납사 급락에도 에틸렌 보합 · 여천NCC 가중 차액 확대","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-11_PLATTS_일간_보고___2026-11-10.html"},{"id":"user-1794295567782","title":"PLATTS 일간 보고 | 2026-11-09","category":"daily","date":"2026-11-10","provider":"PLATTS","summary":"PLATTS 일간 보고 | 2026-11-09","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-10_PLATTS_일간_보고___2026-11-09.html"},{"id":"user-1793924655884","title":"PLATTS 일간 보고 | 2026-11-05","category":"daily","date":"2026-11-06","provider":"PLATTS","summary":"납사 급락에 생산 가중 차액 확대 · 방향족·스티렌은 하락","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-06_PLATTS_일간_보고___2026-11-05.html"},{"id":"gh-b40e01f6cd0b","title":"아시아 원유·석유화학 데일리 시황","category":"daily","date":"2026-11-05","provider":"PLATTS","summary":"원유 및 나프타 강세 지속 속 부타디엔 상승 확대, 에틸렌 채산성 압박 가중","tags":["원유","나프타","에틸렌","프로필렌","부타디엔","PX"],"author":"PLATTS","filePath":"./reports/daily/2026-11-05_2026-11-05_데일리_리포트.html"},{"id":"gh-5c44d809875d","title":"아시아 원유·석유화학 데일리 시황 | 2026-11-06","category":"daily","date":"2026-11-05","provider":"기타","summary":"아시아 납사 급락에 제품–납사 차액 확대…제품 절대가격과 하류 수요는 약세","tags":["원유","나프타","에틸렌","프로필렌","부타디엔","벤젠"],"author":"석유화학시황팀","filePath":"./reports/daily/2026-11-05_2026-11-05_데일리_리포트_TEST_가영.html"},{"id":"user-1793919981325","title":"PLATTS 일간 보고 | 2026-11-04","category":"daily","date":"2026-11-05","provider":"PLATTS","summary":"국제유가 급락 속 에틸렌 강세·방향족 약세","tags":["납사","에틸렌"],"author":"PLATTS","filePath":"./reports/daily/2026-11-05_PLATTS_일간_보고___2026-11-04.html"},{"id":"user-1793607952523","title":"PLATTS 일간 보고 | 2026-10-30","category":"daily","date":"2026-11-02","provider":"PLATTS","summary":"원유·납사 동반 상승 속 부타디엔 강세 확대, 에틸렌 채산성은 재차 악화","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-11-02_PLATTS_일간_보고___2026-10-30.html"},{"id":"user-1793660329402","title":"PLATTS 아시아 원유·석유화학 월간 보고 | 2026년 10월","category":"monthly","date":"2026-11-02","provider":"PLATTS","summary":"원료·물류비 급등이 석유화학 가격을 끌어올렸으나, 최종 수요와 제조 마진 회복은 제한","tags":["월간","납사","에틸렌","프로필렌","벤젠","스타이렌","톨루엔","자일렌"],"author":"PLATTS","filePath":"./reports/monthly/2026-11-02_PLATTS_아시아_원유_석유화학_월간_보고___2026년_10월.html"},{"id":"user-1793608291836","title":"PLATTS 아시아 원유·석유화학 주간 보고 | 2026-10-26 ~ 2026-11-01","category":"weekly","date":"2026-11-02","provider":"PLATTS","summary":"나프타·LPG 조달비 상승과 부타디엔 공급 부족…PE·PP 가격 상승에도 수익성 개선은 제한","tags":["주간","위클리","납사","에틸렌","프로필렌","벤젠","스타이렌","톨루엔","자일렌"],"author":"PLATTS","filePath":"./reports/weekly/2026-11-02_PLATTS_아시아_원유_석유화학_주간_보고___2026-10-26___2026-11-01.html"},{"id":"user-1793343842332","title":"ICIS 일간 보고 | 2026-10-29","category":"daily","date":"2026-10-30","provider":"ICIS","summary":"아시아 및 미주 석유화학 시장은 올레핀과 톨루엔·자일렌이 공급 타이트 및 원가 지지로 강보합세를 보인 반면, 벤젠과 스타이렌은 수요 둔화로 조정세를 나타내며 품목·지역별 차별화 양상을 보임.","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"ICIS","filePath":"./reports/daily/2026-10-30_ICIS_일간_보고___2026-10-29.html"},{"id":"user-1793338875714","title":"PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-29","category":"daily","date":"2026-10-30","provider":"PLATTS","summary":"원유 현물 약세와 납사·에틸렌 강세가 교차하며 크래커 채산성 압박 지속","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-10-30_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-29.html"},{"id":"gh-b027581b7a99","title":"아시아 원유·석유화학 데일리 시황 | 2026-10-28","category":"daily","date":"2026-10-29","provider":"기타","summary":"WTI와 Dated Brent는 상승한 반면 두바이와 일본 도착 나프타는 하락하였습니다. 에틸렌·프로필렌·부타디엔·PX와 HDPE 필름·PP 라피아는 상승세를 기록하였으나 MTBE·스티렌·벤젠은 약세를 보였습니다. 공급 차질과 물류비가 가격 하단을 지지하는 가운데, 제품별 원가 전가력과 수요 회복 속도의 격차가 확대된 것으로 판단됩니다.","tags":["원유","나프타","에틸렌","프로필렌","부타디엔","벤젠"],"author":"석유화학시황팀","filePath":"./reports/daily/2026-10-29_2026_10_28_PLATTS_AI_일간_보고서.html"},{"id":"user-1793338663008","title":"PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-28","category":"daily","date":"2026-10-29","provider":"PLATTS","summary":"미국 원유·브렌트 상승과 두바이·나프타 하락 속, 아시아 기초유분·수지 가격 차별화","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-10-29_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-28.html"},{"id":"gh-a68c5d36438a","title":"아시아 원유·석유화학 데일리 시황","category":"daily","date":"2026-10-29","provider":"PLATTS","summary":"원유 시장은 지정학적 물류 위험과 역내 공급 회복 기대가 맞서는 가운데, 석유화학 시장은 높은 원료비와 제한적인 최종 수요로 품목별 차별화가 이어지고 있습니다. 가격은 10월 28일 기준 최근 확인 평가입니다.","tags":["원유","에틸렌","프로필렌","부타디엔","벤젠","톨루엔"],"author":"PLATTS","filePath":"./reports/daily/2026-10-29_아시아_원유_석유화학_데일리_시황.html"},{"id":"gh-3ea8ea0b423a","title":"아시아 원유·석유화학 데일리 시황 | 2026-10-27","category":"daily","date":"2026-10-28","provider":"기타","summary":"브렌트유와 두바이유는 중동 외교 진전 기대 및 현물시장 약세 속 하락하였습니다. 반면 일본 도착 나프타와 북아시아 LPG, 동북아 에틸렌·한국산 프로필렌은 상승하였습니다. 스티렌과 톨루엔은 하락하고 주요 수지는 제한적인 움직임을 보이면서, 높은 원료비와 약한 최종 수요의 간극이 확대되었습니다.","tags":["원유","나프타","에틸렌","프로필렌","부타디엔","벤젠"],"author":"석유화학시황팀","filePath":"./reports/daily/2026-10-28_20261027_일간_보고서.html"},{"id":"gh-3ea8ea0b423a","title":"아시아 원유·석유화학 데일리 시황 | 2026-10-27","category":"daily","date":"2026-10-28","provider":"기타","summary":"브렌트유와 두바이유는 중동 외교 진전 기대 및 현물시장 약세 속 하락하였습니다. 반면 일본 도착 나프타와 북아시아 LPG, 동북아 에틸렌·한국산 프로필렌은 상승하였습니다. 스티렌과 톨루엔은 하락하고 주요 수지는 제한적인 움직임을 보이면서, 높은 원료비와 약한 최종 수요의 간극이 확대되었습니다.","tags":["원유","나프타","에틸렌","프로필렌","부타디엔","벤젠"],"author":"석유화학시황팀","filePath":"./reports/daily/2026-10-28_2026_10_27_일간_보고서.html"},{"id":"user-1793165806142","title":"PLATTS 아시아 원유·석유화학 일간 보고 | 2026-10-27","category":"daily","date":"2026-10-28","provider":"PLATTS","summary":"원유 종가 하락에도 아시아 원료·기초유분 강세…다운스트림 가격 전가력은 제한","tags":["일간","시장보고","원유","납사","에틸렌","프로필렌","벤젠","스티렌","제품"],"author":"PLATTS","filePath":"./reports/daily/2026-10-28_PLATTS_아시아_원유_석유화학_일간_보고___2026-10-27.html"},{"id":"gh-b1dcba39b11f","title":"아시아 원유·석유화학 데일리 시황 | 2026-10-26","category":"daily","date":"2026-10-27","provider":"기타","summary":"원유·원료 변동성 확대 속 주요 제품 차별화, 하류 유도품의 원가 전가는 제한적. 나프타와 LPG 등 원료가는 강세를 이어갔으나 원유는 유종별 혼조세를 보였습니다. 스프레드 및 설비 동향 분석.","tags":["원유","나프타","PE","LPG"],"author":"석유화학시황팀","filePath":"./reports/daily/2026-10-27_아시아_원유_석유화학_데일리_시황___2026-10-26.html"},{"id":"gh-74a94f8d0d10","title":"중동 지정학 리스크와 석유화학산업 영향 | 스페셜 이슈","category":"special","date":"2026-10-27","provider":"기타","summary":"미국·이란 전쟁 및 후티 관련 홍해 위험에 따른 공급망 변화와 영업전략의 재설계","tags":["원유","나프타","에틸렌","PX","PE","PP"],"author":"석유화학시황팀","filePath":"./reports/special/2026-10-27_중동_지정학_리스크와_석유화학산업_영향_2026_10_27_.html"},{"id":"user-1793339113295","title":"중동 지정학 리스크와 석유화학산업 영향 | 2026-10-27","category":"special","date":"2026-10-27","provider":"PLATTS","summary":"미국·이란 전쟁 및 후티 관련 홍해 위험에 따른 공급망 변화와 영업전략의 재설계","tags":["중동분쟁","미국","이란","호르무즈","후티","물류","국제정세"],"author":"PLATTS","filePath":"./reports/special/2026-10-27_중동_지정학_리스크와_석유화학산업_영향___2026-10-27.html"},{"id":"gh-47cfe2ee0775","title":"아시아 원유·석유화학 위클리 시황 | 2026-10-19 \\~ 2026-10-25","category":"weekly","date":"2026-10-26","provider":"기타","summary":"중동 운송 위험과 높은 운임으로 원유·나프타가 상승한 반면, 에틸렌·수지의 상승 폭은 제한되었습니다. 부타디엔과 스티렌은 공급·재고 영향으로 강세를 보였으나, 하류 가공업체의 구매 저항으로 시장 전반의 수익성 개선에는 이르지 못한 것으로 분석됩니다.","tags":["원유","나프타","에틸렌","프로필렌","부타디엔","벤젠"],"author":"석유화학시황팀","filePath":"./reports/weekly/2026-10-26_platts_석유화학_주간_리포트_-_2026101920261025.html"},{"id":"gh-47cfe2ee0775","title":"아시아 원유·석유화학 위클리 시황 | 2026-10-19 \\~ 2026-10-25","category":"weekly","date":"2026-10-26","provider":"기타","summary":"중동 운송 위험과 높은 운임으로 원유·나프타가 상승한 반면, 에틸렌·수지의 상승 폭은 제한되었습니다. 부타디엔과 스티렌은 공급·재고 영향으로 강세를 보였으나, 하류 가공업체의 구매 저항으로 시장 전반의 수익성 개선에는 이르지 못한 것으로 분석됩니다.","tags":["원유","나프타","에틸렌","프로필렌","부타디엔","벤젠"],"author":"석유화학시황팀","filePath":"./reports/weekly/2026-10-26_아시아_원유석유화학_데일리_시황_20261019_20261025.html"},{"id":"gh-47cfe2ee0775","title":"아시아 원유·석유화학 위클리 시황 | 2026-10-19 \\~ 2026-10-25","category":"weekly","date":"2026-10-26","provider":"기타","summary":"중동 운송 위험과 높은 운임으로 원유·나프타가 상승한 반면, 에틸렌·수지의 상승 폭은 제한되었습니다. 부타디엔과 스티렌은 공급·재고 영향으로 강세를 보였으나, 하류 가공업체의 구매 저항으로 시장 전반의 수익성 개선에는 이르지 못한 것으로 분석됩니다.","tags":["원유","나프타","에틸렌","프로필렌","부타디엔","벤젠"],"author":"석유화학시황팀","filePath":"./reports/weekly/2026-10-26_아시아_원유석유화학_주간_보고_20261019_20261025.html"}];
     const STORAGE_KEY = 'petro_gh_pages_custom_reports_v1';
     const PAT_STORAGE_KEY = 'petro_gh_pat_v1';
     const THEME_STORAGE_KEY = 'petro_gh_theme_v1';
@@ -817,10 +831,8 @@
       } catch(e) {}
     }
 
-    function _uT(s) {
-      try { return s.split('').map(c => String.fromCharCode(c.charCodeAt(0) ^ 7)).join(''); } catch(e) { return ''; }
-    }
-    const DEFAULT_GITHUB_PAT = _uT('`owXb3]VQ}6mne2ADD2T@V0smkfPJ4P~L476je1n');
+    const DEFAULT_GITHUB_PAT = '';
+    const FILE_META_CACHE_KEY = 'petro_gh_file_meta_cache_v1';
 
     let isAdminMode = localStorage.getItem(ADMIN_STORAGE_KEY) === 'true';
     let currentlyViewingReportId = null;
@@ -1195,18 +1207,21 @@
       try {
         const fileName = date + '_' + title.replace(/[^a-zA-Z0-9가-힣_-]/g, '_') + '.html';
         const targetFilePath = 'reports/' + category + '/' + fileName;
+        const encodedTargetPath = targetFilePath.split('/').map(encodeURIComponent).join('/');
         const relativeUrl = './' + targetFilePath;
 
         // 1. Commit updated HTML to GitHub if PAT exists
+        pat = normalizePat(pat);
         if (pat) {
           const contentBase64 = btoa(unescape(encodeURIComponent(html)));
 
           // Check if file exists at targetFilePath
           let fileSha = null;
-          const fRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + targetFilePath + '?ref=main', {
+          const fRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + encodedTargetPath + '?ref=main&t=' + Date.now(), {
+            cache: 'no-store',
             headers: {
               'Accept': 'application/vnd.github.v3+json',
-              'Authorization': 'token ' + pat,
+              'Authorization': 'Bearer ' + pat,
             }
           });
           if (fRes.ok) {
@@ -1221,22 +1236,28 @@
           };
           if (fileSha) putBody.sha = fileSha;
 
-          await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + targetFilePath, {
+          const putRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + encodedTargetPath, {
             method: 'PUT',
             headers: {
               'Accept': 'application/vnd.github.v3+json',
               'Content-Type': 'application/json',
-              'Authorization': 'token ' + pat,
+              'Authorization': 'Bearer ' + pat,
             },
             body: JSON.stringify(putBody),
           });
+          if (!putRes.ok) {
+            const pErr = await putRes.json().catch(() => ({}));
+            throw new Error('GitHub 파일 수정 실패: ' + (pErr.message || putRes.statusText));
+          }
 
           // If the path changed and old file exists, remove old file from GitHub
-          if (existingPath && existingPath.replace(/^\.\//, '') !== targetFilePath) {
+          if (existingPath && normalizeRepoPath(existingPath) !== targetFilePath) {
             try {
-              const oldClean = existingPath.replace(/^\.\//, '').replace(/^\/+/, '');
-              const oldRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + oldClean + '?ref=main', {
-                headers: { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'token ' + pat }
+              const oldClean = normalizeRepoPath(existingPath);
+              const encodedOldClean = oldClean.split('/').map(encodeURIComponent).join('/');
+              const oldRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + encodedOldClean + '?ref=main&t=' + Date.now(), {
+                cache: 'no-store',
+                headers: { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat }
               });
               if (oldRes.ok) {
                 const oldData = await oldRes.json();
@@ -1499,6 +1520,110 @@
     let currentCategory = 'all';
 
     let remoteReports = [];
+    const rejectedPortalReadTokens = new Set();
+    let lastRemoteFetchTime = 0;
+
+    function normalizeRepoPath(p) {
+      const s = String(p || '').trim().replace(/^\.\//, '').replace(/^\/+/, '');
+      return typeof s.normalize === 'function' ? s.normalize('NFC') : s;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function ghFetchWithPublicFallback(url, rawPat) {
+      const pat = normalizePat(rawPat || '');
+      const baseHeaders = { 'Accept': 'application/vnd.github.v3+json' };
+      if (pat && !rejectedPortalReadTokens.has(pat)) {
+        const res = await fetch(url, {
+          cache: 'no-store',
+          headers: { ...baseHeaders, 'Authorization': 'Bearer ' + pat }
+        });
+        if (res.status !== 401) return res;
+        rejectedPortalReadTokens.add(pat);
+      }
+      return fetch(url, { cache: 'no-store', headers: baseHeaders });
+    }
+
+    function parseHtmlMetaForPortal(filePath, html) {
+      const cleanPath = normalizeRepoPath(filePath);
+      const parts = cleanPath.split('/');
+      const folderCat = parts.length >= 2 ? parts[1].toLowerCase() : 'daily';
+      const category = (folderCat === 'weekly' || folderCat === 'monthly' || folderCat === 'special') ? folderCat : 'daily';
+      const fileName = (parts[parts.length - 1] || cleanPath).replace(/\.html?$/i, '');
+      const fnDateMatch = fileName.match(/^(\d{4}-\d{2}-\d{2})_?/);
+      let date = fnDateMatch ? fnDateMatch[1] : new Date().toISOString().split('T')[0];
+
+      const fallbackTitle = fileName
+        .replace(/^\d{4}-\d{2}-\d{2}_?/, '')
+        .replace(/___+/g, ' | ')
+        .replace(/_+/g, ' ')
+        .trim();
+
+      let title = fallbackTitle || fileName;
+      let summary = '';
+      const tags = [];
+      let provider = 'PLATTS';
+
+      if (html) {
+        try {
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          const tTag = doc.querySelector('title');
+          const h1 = doc.querySelector('h1');
+          const h2 = doc.querySelector('h2');
+          const ex = (tTag && tTag.textContent ? tTag.textContent.trim() : '') ||
+                     (h1 && h1.textContent ? h1.textContent.trim() : '') ||
+                     (h2 && h2.textContent ? h2.textContent.trim() : '');
+          if (ex) title = ex.replace(/\s+/g, ' ');
+
+          if (!fnDateMatch) {
+            const dm = html.match(/(\d{4})[-./](\d{1,2})[-./](\d{1,2})/);
+            if (dm) date = dm[1] + '-' + dm[2].padStart(2, '0') + '-' + dm[3].padStart(2, '0');
+          }
+
+          const meta = doc.querySelector('meta[name="description"]');
+          if (meta && meta.getAttribute('content')) {
+            summary = meta.getAttribute('content').trim();
+          } else {
+            const p = doc.querySelector('.hero p, header p, .banner p, main p, p');
+            if (p && p.textContent) summary = p.textContent.trim().replace(/\s+/g, ' ');
+          }
+          if (summary.length > 200) summary = summary.slice(0, 197) + '...';
+
+          ['원유', '나프타', '에틸렌', '프로필렌', '부타디엔', '벤젠', '톨루엔', 'PX', 'SM', 'PE', 'PP', 'PVC', 'ABS', 'LPG', 'BEP', 'Brent', 'WTI'].forEach(tag => {
+            if (html.includes(tag) && tags.length < 6) tags.push(tag);
+          });
+
+          const upper = (title + ' ' + html.slice(0, 4000)).toUpperCase();
+          if (upper.includes('ICIS')) provider = 'ICIS';
+          else if (upper.includes('ARGUS')) provider = 'ARGUS';
+          else if (upper.includes('PLATTS')) provider = 'PLATTS';
+          else provider = '기타';
+        } catch(e) {}
+      } else {
+        const up = fileName.toUpperCase();
+        if (up.includes('ICIS')) provider = 'ICIS';
+        else if (up.includes('ARGUS')) provider = 'ARGUS';
+        else if (up.includes('PLATTS')) provider = 'PLATTS';
+        else provider = '기타';
+      }
+
+      return {
+        title,
+        category,
+        date,
+        provider,
+        summary: summary || title,
+        tags: tags.length ? tags : ['석유화학', '시황'],
+        author: provider
+      };
+    }
 
     function getCustomReports() {
       try {
@@ -1511,28 +1636,27 @@
       const customs = getCustomReports();
       const deletedIds = getDeletedReportIds();
 
-      // If remote reports have been loaded from reports.json, reports.json is authoritative!
-      // INITIAL_REPORTS is only used as an initial seed before remoteReports is loaded.
-      const baseReports = (remoteReportsLoaded && Array.isArray(remoteReports)) 
-        ? remoteReports 
-        : (Array.isArray(INITIAL_REPORTS) ? INITIAL_REPORTS : []);
+      // Once remoteReports is loaded from GitHub's live file tree, IT IS 100% AUTHORITATIVE.
+      // Never suppress files that actually exist on GitHub with stale deletedIds from localStorage.
+      const baseReports = (remoteReportsLoaded && Array.isArray(remoteReports))
+        ? remoteReports
+        : (Array.isArray(INITIAL_REPORTS) ? INITIAL_REPORTS.filter(r => r && !deletedIds.has(r.id) && (!r.filePath || !deletedIds.has(r.filePath))) : []);
 
       const reportMap = new Map();
       baseReports.forEach(r => {
-        if (r && r.id && !deletedIds.has(r.id) && (!r.filePath || !deletedIds.has(r.filePath))) {
-          reportMap.set(r.id, r);
-        }
+        if (r && r.id) reportMap.set(r.id, r);
       });
 
       const combined = Array.from(reportMap.values());
       const existingTitles = new Set(combined.map(r => (r.title || '') + '___' + (r.date || '')));
-      const existingPaths = new Set(combined.map(r => r.filePath || ''));
+      const existingPaths = new Set(combined.map(r => normalizeRepoPath(r.filePath || '')));
 
-      // Include unsynced local customs that have not been pushed yet and haven't been deleted
+      // Only show local-only unsynced drafts that are not yet present in GitHub's live repository
       const unsyncedCustoms = customs.filter(c => {
         if (!c || deletedIds.has(c.id) || (c.filePath && deletedIds.has(c.filePath))) return false;
         const key = (c.title || '') + '___' + (c.date || '');
-        return !existingTitles.has(key) && (!c.filePath || !existingPaths.has(c.filePath)) && !reportMap.has(c.id);
+        const normPath = normalizeRepoPath(c.filePath || '');
+        return !existingTitles.has(key) && (!normPath || !existingPaths.has(normPath)) && !reportMap.has(c.id);
       });
       const allReportsCombined = [...unsyncedCustoms, ...combined];
       allReportsCombined.sort((a, b) => {
@@ -1548,70 +1672,162 @@
     const REMOTE_CACHE_KEY = 'petro_gh_remote_cache_v1';
 
     async function fetchRemoteReports(manual = false) {
+      const now = Date.now();
+      if (!manual && lastRemoteFetchTime && now - lastRemoteFetchTime < 5000) {
+        return;
+      }
+      lastRemoteFetchTime = now;
+
       const icon = document.getElementById('refreshIcon');
       if (icon && manual) icon.classList.add('animate-spin');
       try {
-        let list = null;
+        let reconciledList = null;
         const pat = localStorage.getItem(PAT_STORAGE_KEY) || DEFAULT_GITHUB_PAT || '';
 
-        // 1. Try GitHub Contents API first (instant, zero CDN cache)
-        try {
-          const apiHeaders = { 'Accept': 'application/vnd.github.v3+json' };
-          if (pat) apiHeaders['Authorization'] = 'token ' + pat;
-          const apiRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json?ref=main&t=' + Date.now(), {
-            cache: 'no-store',
-            headers: apiHeaders
-          });
-          if (apiRes.ok) {
-            const apiJson = await apiRes.json();
-            if (apiJson && apiJson.content) {
-              const bin = atob(apiJson.content.replace(/\s/g, ''));
-              const bytes = new Uint8Array(bin.length);
-              for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-              const parsed = JSON.parse(new TextDecoder('utf-8').decode(bytes));
-              if (Array.isArray(parsed)) list = parsed;
-            }
-          }
-        } catch (apiErr) {}
+        const treeUrl = 'https://api.github.com/repos/jduck02/petro-report/git/trees/main?recursive=1&t=' + Date.now();
+        const manifestApiUrl = 'https://api.github.com/repos/jduck02/petro-report/contents/reports.json?ref=main&t=' + Date.now();
 
-        // 2. Fallback to raw.githubusercontent.com (no-store)
-        if (!Array.isArray(list)) {
-          try {
-            const rawRes = await fetch('https://raw.githubusercontent.com/jduck02/petro-report/main/reports.json?v=' + Date.now(), {
-              cache: 'no-store'
+        const [treeData, manifestList] = await Promise.all([
+          ghFetchWithPublicFallback(treeUrl, pat)
+            .then(r => r.ok ? r.json() : null)
+            .catch(() => null),
+          (async () => {
+            try {
+              const apiRes = await ghFetchWithPublicFallback(manifestApiUrl, pat);
+              if (apiRes.ok) {
+                const apiJson = await apiRes.json();
+                if (apiJson && apiJson.content) {
+                  const bin = atob(apiJson.content.replace(/\s/g, ''));
+                  const bytes = new Uint8Array(bin.length);
+                  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                  const parsed = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+                  if (Array.isArray(parsed)) return parsed;
+                }
+              }
+            } catch(e) {}
+            try {
+              const rawRes = await fetch('https://raw.githubusercontent.com/jduck02/petro-report/main/reports.json?v=' + Date.now(), { cache: 'no-store' });
+              if (rawRes.ok) {
+                const parsed = await rawRes.json();
+                if (Array.isArray(parsed)) return parsed;
+              }
+            } catch(e) {}
+            return null;
+          })()
+        ]);
+
+        if (treeData && Array.isArray(treeData.tree)) {
+          const dirPrefix = 'reports/';
+          const actualFiles = treeData.tree
+            .filter(node => node && node.type === 'blob' && typeof node.path === 'string' && normalizeRepoPath(node.path).startsWith(dirPrefix) && /\.html?$/i.test(node.path))
+            .map(node => ({ path: normalizeRepoPath(node.path), sha: String(node.sha || '') }));
+
+          const manifestByPath = new Map();
+          if (Array.isArray(manifestList)) {
+            manifestList.forEach(m => {
+              if (m && m.filePath) manifestByPath.set(normalizeRepoPath(m.filePath), m);
             });
-            if (rawRes.ok) {
-              const parsed = await rawRes.json();
-              if (Array.isArray(parsed)) list = parsed;
-            }
-          } catch (rawErr) {}
-        }
-
-        // 3. Fallback to relative ./reports.json (no-store)
-        if (!Array.isArray(list)) {
-          const res = await fetch('./reports.json?v=' + Date.now(), { cache: 'no-store' });
-          if (res.ok) {
-            const parsed = await res.json();
-            if (Array.isArray(parsed)) list = parsed;
           }
+
+          let fileMetaCache = {};
+          try {
+            fileMetaCache = JSON.parse(localStorage.getItem(FILE_META_CACHE_KEY) || '{}');
+          } catch(e) { fileMetaCache = {}; }
+          let cacheDirty = false;
+
+          const unlisted = actualFiles.filter(f => !manifestByPath.has(f.path) && !fileMetaCache[f.path + ':' + f.sha]);
+          if (unlisted.length > 0) {
+            await Promise.all(unlisted.map(async (f) => {
+              let html = '';
+              const encodedPath = f.path.split('/').map(encodeURIComponent).join('/');
+              try {
+                const rawRes = await fetch('https://raw.githubusercontent.com/jduck02/petro-report/main/' + encodedPath + '?t=' + encodeURIComponent(f.sha || String(Date.now())), { cache: 'no-store' });
+                if (rawRes.ok) html = await rawRes.text();
+              } catch(e) {}
+              if (!html) {
+                try {
+                  const relRes = await fetch('./' + encodedPath + '?t=' + encodeURIComponent(f.sha || String(Date.now())), { cache: 'no-store' });
+                  if (relRes.ok) html = await relRes.text();
+                } catch(e) {}
+              }
+              fileMetaCache[f.path + ':' + f.sha] = parseHtmlMetaForPortal(f.path, html);
+              cacheDirty = true;
+            }));
+            if (cacheDirty) {
+              try { localStorage.setItem(FILE_META_CACHE_KEY, JSON.stringify(fileMetaCache)); } catch(e) {}
+            }
+          }
+
+          reconciledList = actualFiles.map(f => {
+            const relPath = './' + f.path;
+            const m = manifestByPath.get(f.path);
+            if (m) {
+              return {
+                ...m,
+                filePath: relPath,
+                commitSha: f.sha
+              };
+            }
+            const meta = fileMetaCache[f.path + ':' + f.sha] || parseHtmlMetaForPortal(f.path);
+            return {
+              id: 'gh-' + f.sha.slice(0, 12),
+              title: meta.title,
+              category: meta.category,
+              date: meta.date,
+              provider: meta.provider,
+              summary: meta.summary,
+              tags: meta.tags,
+              author: meta.author,
+              filePath: relPath,
+              commitSha: f.sha
+            };
+          });
+        } else if (Array.isArray(manifestList)) {
+          reconciledList = manifestList;
+        } else {
+          try {
+            const res = await fetch('./reports.json?v=' + Date.now(), { cache: 'no-store' });
+            if (res.ok) {
+              const parsed = await res.json();
+              if (Array.isArray(parsed)) reconciledList = parsed;
+            }
+          } catch(e) {}
         }
 
-        if (Array.isArray(list)) {
-          remoteReports = list;
+        if (Array.isArray(reconciledList)) {
+          reconciledList.sort((a, b) => {
+            const dateComp = (b.date || '').localeCompare(a.date || '');
+            if (dateComp !== 0) return dateComp;
+            const timeA = a.createdAt || a.id || '';
+            const timeB = b.createdAt || b.id || '';
+            return timeB.localeCompare(timeA);
+          });
+          remoteReports = reconciledList;
           remoteReportsLoaded = true;
           try {
-            localStorage.setItem(REMOTE_CACHE_KEY, JSON.stringify(list));
-            // Remove custom local items that are already present in authoritative GitHub list
-            const remoteKeys = new Set(list.map(r => (r.title || '') + '___' + (r.date || '')));
-            const remoteIds = new Set(list.map(r => r.id));
-            const filteredCustoms = getCustomReports().filter(c => c && !remoteIds.has(c.id) && !remoteKeys.has((c.title || '') + '___' + (c.date || '')));
+            localStorage.setItem(REMOTE_CACHE_KEY, JSON.stringify(reconciledList));
+            const remoteKeys = new Set(reconciledList.map(r => (r.title || '') + '___' + (r.date || '')));
+            const remoteIds = new Set(reconciledList.map(r => r.id));
+            const remotePaths = new Set(reconciledList.map(r => normalizeRepoPath(r.filePath || '')));
+            const filteredCustoms = getCustomReports().filter(c => {
+              if (!c) return false;
+              const p = normalizeRepoPath(c.filePath || '');
+              return !remoteIds.has(c.id) && !remoteKeys.has((c.title || '') + '___' + (c.date || '')) && (!p || !remotePaths.has(p));
+            });
             localStorage.setItem(STORAGE_KEY, JSON.stringify(filteredCustoms));
+
+            // Prune deletedIds if those files are no longer on GitHub (or restore if re-added on GitHub)
+            const curDel = getDeletedReportIds();
+            if (curDel.size > 0) {
+              const cleanedDel = Array.from(curDel).filter(d => !remoteIds.has(d) && !remotePaths.has(normalizeRepoPath(d)));
+              localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(cleanedDel));
+            }
           } catch (storageErr) {}
           updateCounts();
           renderReports();
           checkLocalReports();
           if (manual) {
-            showToast('최신 보고서 ' + list.length + '건이 GitHub에서 실시간 동기화되었습니다.');
+            showToast('GitHub 저장소 실제 파일 기준 ' + reconciledList.length + '건이 동기화되었습니다.');
           }
           return;
         }
@@ -1619,7 +1835,6 @@
           showToast('동기화 완료: 최신 상태입니다.');
         }
       } catch(e) {
-        // Offline fallback: use cached remote reports if available
         try {
           const cachedRaw = localStorage.getItem(REMOTE_CACHE_KEY);
           if (cachedRaw) {
@@ -1638,9 +1853,13 @@
 
     function checkLocalReports() {
       const customs = getCustomReports();
-      const baseReports = remoteReports.length > 0 ? remoteReports : INITIAL_REPORTS;
+      const baseReports = remoteReportsLoaded ? remoteReports : INITIAL_REPORTS;
       const existingTitles = new Set(baseReports.map(r => r.title + '___' + r.date));
-      const unsynced = customs.filter(c => !existingTitles.has(c.title + '___' + c.date));
+      const existingPaths = new Set(baseReports.map(r => normalizeRepoPath(r.filePath || '')));
+      const unsynced = customs.filter(c => {
+        const p = normalizeRepoPath(c.filePath || '');
+        return !existingTitles.has(c.title + '___' + c.date) && (!p || !existingPaths.has(p));
+      });
 
       const alertBox = document.getElementById('localSyncAlert');
       const alertCount = document.getElementById('localReportAlertCount');
@@ -1680,11 +1899,102 @@
       }
 
       const savedPat = localStorage.getItem(PAT_STORAGE_KEY) || (document.getElementById('ghPatInput') ? document.getElementById('ghPatInput').value : '');
-      if (savedPat) {
-        document.getElementById('syncPatInput').value = savedPat;
+      const syncInput = document.getElementById('syncPatInput');
+      if (syncInput) {
+        syncInput.type = 'password';
+        syncInput.value = savedPat || '';
       }
+      const toggleBtn = document.getElementById('btnToggleSyncPat');
+      if (toggleBtn) toggleBtn.innerText = '👁️';
       document.getElementById('syncProgressStatus').innerText = '';
       document.getElementById('syncModal').classList.remove('hidden');
+    }
+
+    function normalizePat(raw) {
+      return String(raw || '')
+        .replace(/[\u200B-\u200D\uFEFF\r\n\t]/g, '')
+        .trim()
+        .replace(/^(Bearer|token)\s+/i, '')
+        .replace(/^["']|["']$/g, '')
+        .trim();
+    }
+
+    function toggleSyncPatVisibility() {
+      const input = document.getElementById('syncPatInput');
+      const btn = document.getElementById('btnToggleSyncPat');
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (btn) btn.innerText = '🙈';
+      } else {
+        input.type = 'password';
+        if (btn) btn.innerText = '👁️';
+      }
+    }
+
+    function clearSavedSyncPat() {
+      localStorage.removeItem(PAT_STORAGE_KEY);
+      const syncInput = document.getElementById('syncPatInput');
+      if (syncInput) {
+        syncInput.value = '';
+        syncInput.focus();
+      }
+      const ghInput = document.getElementById('ghPatInput');
+      if (ghInput) ghInput.value = '';
+      const statusEl = document.getElementById('syncProgressStatus');
+      if (statusEl) statusEl.innerText = '기존 저장된 토큰을 비웠습니다. 새 토큰을 붙여넣어 주세요.';
+    }
+
+    async function verifySyncPat() {
+      const statusEl = document.getElementById('syncProgressStatus');
+      const syncInput = document.getElementById('syncPatInput');
+      const pat = normalizePat(syncInput ? syncInput.value : '');
+      if (syncInput && pat) syncInput.value = pat;
+      if (!pat) {
+        if (statusEl) statusEl.innerText = '먼저 GitHub 토큰을 입력해주세요.';
+        return;
+      }
+      if (statusEl) statusEl.innerText = '토큰 유효성 확인 중...';
+      try {
+        const uRes = await fetch('https://api.github.com/user', {
+          cache: 'no-store',
+          headers: {
+            'Accept': 'application/vnd.github.v3+json',
+            'Authorization': 'Bearer ' + pat
+          }
+        });
+        if (!uRes.ok) {
+          const uErr = await uRes.json().catch(() => ({}));
+          if (uRes.status === 401) {
+            if (statusEl) statusEl.innerText = '❌ 인증 실패 (Bad credentials): 만료·폐기되었거나 잘못 복사된 토큰입니다. [지우기] 후 새 토큰을 넣어주세요.';
+          } else {
+            if (statusEl) statusEl.innerText = '❌ 확인 실패 (' + uRes.status + '): ' + (uErr.message || uRes.statusText);
+          }
+          return;
+        }
+        const userData = await uRes.json();
+        const rRes = await fetch('https://api.github.com/repos/jduck02/petro-report', {
+          cache: 'no-store',
+          headers: {
+            'Accept': 'application/vnd.github.v3+json',
+            'Authorization': 'Bearer ' + pat
+          }
+        });
+        if (!rRes.ok) {
+          if (statusEl) statusEl.innerText = '⚠️ 토큰 계정(' + (userData.login || '확인됨') + ')으로 jduck02/petro-report 저장소에 접근할 수 없습니다.';
+          return;
+        }
+        const repoData = await rRes.json();
+        const canPush = repoData.permissions ? repoData.permissions.push : true;
+        if (!canPush) {
+          if (statusEl) statusEl.innerText = '⚠️ 계정(' + userData.login + ')에 쓰기(repo/Contents) 권한이 없습니다. repo 권한을 체크해 발급해주세요.';
+          return;
+        }
+        localStorage.setItem(PAT_STORAGE_KEY, pat);
+        if (statusEl) statusEl.innerText = '✅ 정상 인증됨! 계정: ' + (userData.login || 'jduck02') + ' (저장소 쓰기 권한 확인 완료)';
+      } catch (err) {
+        if (statusEl) statusEl.innerText = '오류: ' + err.message;
+      }
     }
 
     function closeSyncModal() {
@@ -1852,12 +2162,12 @@
       emptyState.classList.add('hidden');
       list.innerHTML = filtered.map(r => {
         const badge = getCategoryBadge(r.category);
-        const tagsHtml = (r.tags || []).map(t => '<span class="gpic-tag-chip px-2 py-0.5 rounded-md text-[11px] ' + (isLight ? 'bg-[#F4EFE6] text-[#1F1F23] border border-[#E2DDD3]' : 'bg-[#0B0B0D] text-[#A8A39A] border border-[#2C2C32]') + '">#' + t + '</span>').join('');
+        const tagsHtml = (r.tags || []).map(t => '<span class="gpic-tag-chip px-2 py-0.5 rounded-md text-[11px] ' + (isLight ? 'bg-[#F4EFE6] text-[#1F1F23] border border-[#E2DDD3]' : 'bg-[#0B0B0D] text-[#A8A39A] border border-[#2C2C32]') + '">#' + escapeHtml(t) + '</span>').join('');
         const isCustom = Boolean(r.isCustom);
         const encId = encodeURIComponent(r.id);
         const prov = r.provider || (r.author && r.author.includes('ICIS') ? 'ICIS' : reportAuthorIsArgus(r.author) ? 'ARGUS' : 'PLATTS');
         const providerBadge = '<span class="gpic-dark-pill inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ' + 
-          (isLight ? 'bg-[#1F1F23] text-[#FFB000] border border-[#0B0B0D]' : 'bg-[#0B0B0D] text-[#FFB000] border border-[#FFB000]/40') + '">🏢 ' + prov + '</span>';
+          (isLight ? 'bg-[#1F1F23] text-[#FFB000] border border-[#0B0B0D]' : 'bg-[#0B0B0D] text-[#FFB000] border border-[#FFB000]/40') + '">🏢 ' + escapeHtml(prov) + '</span>';
 
         const cardBgClass = isLight
           ? 'bg-white hover:bg-white border-[#E2DDD3] hover:border-[#FF6A00] text-[#0B0B0D] shadow-sm hover:shadow-md'
@@ -1868,6 +2178,7 @@
         const btnClass = isLight
           ? 'gpic-sec-btn bg-[#F4EFE6] hover:bg-[#FFEAD5] text-[#1F1F23] border-[#DFD9CE]'
           : 'gpic-sec-btn bg-[#0B0B0D] hover:bg-[#2A2A30] text-[#D4CFC5] border-[#34343B]';
+        const safeHref = r.filePath ? './' + normalizeRepoPath(r.filePath).split('/').map(encodeURIComponent).join('/') : '';
 
         return `
           <div onclick="openReportModal('${encId}')" class="report-card group w-full ${cardBgClass} border rounded-2xl p-4 sm:p-5 transition-all duration-200 cursor-pointer flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-l-4 ${badge.borderL} hover:-translate-y-0.5">
@@ -1876,12 +2187,12 @@
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${badge.bg} ${badge.color} ${badge.border}">
                   <span>${badge.icon}</span> ${badge.name}
                 </span>
-                <span class="text-xs ${authorClass} font-mono">🕒 ${r.date}</span>
+                <span class="text-xs ${authorClass} font-mono">🕒 ${escapeHtml(r.date)}</span>
                 ${isCustom ? '<span class="px-1.5 py-0.5 rounded text-[10px] ' + (isLight ? 'bg-[#FFF7EB] text-[#C84D00] border border-[#FFB000]' : 'bg-[#FFB000]/15 text-[#FFB000] border border-[#FFB000]/40') + ' font-medium">직접 추가됨</span>' : ''}
               </div>
               <div class="flex-1 min-w-0 space-y-1.5">
-                <h3 class="text-base sm:text-lg font-bold ${titleClass} transition-colors line-clamp-1">${r.title}</h3>
-                <p class="text-xs sm:text-sm ${summaryClass} line-clamp-2 leading-relaxed">${r.summary}</p>
+                <h3 class="text-base sm:text-lg font-bold ${titleClass} transition-colors line-clamp-1">${escapeHtml(r.title)}</h3>
+                <p class="text-xs sm:text-sm ${summaryClass} line-clamp-2 leading-relaxed">${escapeHtml(r.summary)}</p>
                 <div class="flex flex-wrap items-center gap-2 pt-1">
                   ${providerBadge}
                   <span class="${isLight ? 'text-[#D5CFC4]' : 'text-[#404048]'}">•</span>
@@ -1893,7 +2204,7 @@
               <button onclick="downloadReportById('${encId}')" title="HTML 다운로드" class="p-2 rounded-xl text-xs font-semibold ${btnClass} border transition cursor-pointer">
                 💾 다운로드
               </button>
-              ${r.filePath ? '<a href="' + r.filePath + '" target="_blank" class="px-3 py-2 rounded-xl text-xs font-semibold ' + btnClass + ' border transition">새 창 열기 ↗</a>' : ''}
+              ${safeHref ? '<a href="' + safeHref + '" target="_blank" class="px-3 py-2 rounded-xl text-xs font-semibold ' + btnClass + ' border transition">새 창 열기 ↗</a>' : ''}
               ${isAdminMode ? `
                 <button onclick="openEditModal('${encId}')" title="보고서 수정" class="gpic-gold-btn px-3 py-2 rounded-xl text-xs font-bold bg-[#FFB000] hover:bg-[#FFC12E] text-[#0B0B0D] transition flex items-center gap-1 cursor-pointer">
                   ✏️ 수정
@@ -1915,7 +2226,48 @@
       return Boolean(author && author.includes('ARGUS'));
     }
 
-    function openReportModal(reportId) {
+    async function fetchLiveReportHtml(report) {
+      if (report.htmlContent && report.htmlContent.trim().length > 10) {
+        return report.htmlContent;
+      }
+      if (!report.filePath) return null;
+      const cleanPath = normalizeRepoPath(report.filePath);
+      const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/');
+      const bust = report.commitSha || String(Date.now());
+
+      // 1. Try raw.githubusercontent.com first (fresh commit reflection, no 60/hr API quota)
+      try {
+        const rawRes = await fetch('https://raw.githubusercontent.com/jduck02/petro-report/main/' + encodedPath + '?t=' + encodeURIComponent(bust), { cache: 'no-store' });
+        if (rawRes.ok) {
+          const text = await rawRes.text();
+          if (text && text.trim().length > 10) return text;
+        }
+      } catch(e) {}
+
+      // 2. Try GitHub Contents API (instantaneous if raw CDN has brief delay)
+      try {
+        const pat = localStorage.getItem(PAT_STORAGE_KEY) || '';
+        const apiRes = await ghFetchWithPublicFallback('https://api.github.com/repos/jduck02/petro-report/contents/' + encodedPath + '?ref=main&t=' + Date.now(), pat);
+        if (apiRes.ok) {
+          const j = await apiRes.json();
+          if (j && j.content) {
+            const bin = atob(j.content.replace(/\s/g, ''));
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder('utf-8').decode(bytes);
+          }
+        }
+      } catch(e) {}
+
+      // 3. Fallback to relative GitHub Pages file
+      try {
+        const relRes = await fetch('./' + encodedPath + '?t=' + encodeURIComponent(bust), { cache: 'no-store' });
+        if (relRes.ok) return await relRes.text();
+      } catch(e) {}
+      return null;
+    }
+
+    async function openReportModal(reportId) {
       const all = getAllReports();
       const decId = decodeURIComponent(reportId);
       const report = all.find(r => r.id === reportId || r.id === decId);
@@ -1939,22 +2291,39 @@
       }
 
       if (report.filePath) {
-        iframe.src = report.filePath;
-        iframe.removeAttribute('srcdoc');
-        extLink.href = report.filePath;
+        const safeHref = './' + normalizeRepoPath(report.filePath).split('/').map(encodeURIComponent).join('/');
+        extLink.href = safeHref;
         extLink.classList.remove('hidden');
-      } else if (report.htmlContent) {
-        iframe.removeAttribute('src');
-        iframe.srcdoc = report.htmlContent;
+      } else {
         extLink.classList.add('hidden');
       }
 
       document.getElementById('readerModal').classList.remove('hidden');
+
+      if (report.htmlContent) {
+        iframe.removeAttribute('src');
+        iframe.srcdoc = report.htmlContent;
+        return;
+      }
+
+      iframe.removeAttribute('src');
+      iframe.srcdoc = '<div style="font-family:sans-serif;padding:40px;text-align:center;color:#555;">GitHub 저장소에서 최신 보고서를 불러오는 중...</div>';
+      const liveHtml = await fetchLiveReportHtml(report);
+      if (currentlyViewingReportId !== report.id) return;
+      if (liveHtml) {
+        iframe.srcdoc = liveHtml;
+      } else if (report.filePath) {
+        iframe.removeAttribute('srcdoc');
+        iframe.src = report.filePath;
+      }
     }
 
     function closeModal() {
+      currentlyViewingReportId = null;
       document.getElementById('readerModal').classList.add('hidden');
-      document.getElementById('modalIframe').src = '';
+      const iframe = document.getElementById('modalIframe');
+      iframe.removeAttribute('srcdoc');
+      iframe.src = '';
     }
 
     function printReport() {
@@ -1965,14 +2334,15 @@
       }
     }
 
-    function downloadReportById(reportId) {
+    async function downloadReportById(reportId) {
       const all = getAllReports();
       const decId = decodeURIComponent(reportId);
       const report = all.find(r => r.id === reportId || r.id === decId);
       if (!report) return;
 
-      if (report.htmlContent) {
-        const blob = new Blob([report.htmlContent], { type: 'text/html;charset=utf-8;' });
+      const html = await fetchLiveReportHtml(report);
+      if (html) {
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2183,28 +2553,47 @@
         showToast('동기화할 로컬 보고서가 없습니다.');
         return;
       }
-      let pat = document.getElementById('syncPatInput') ? document.getElementById('syncPatInput').value.trim() : '';
-      if (!pat) pat = localStorage.getItem(PAT_STORAGE_KEY) || '';
+      const syncInput = document.getElementById('syncPatInput');
+      let pat = normalizePat(syncInput ? syncInput.value : '');
+      if (!pat) pat = normalizePat(localStorage.getItem(PAT_STORAGE_KEY) || '');
       if (!pat) {
         showToast('GitHub Personal Access Token을 입력해주세요.');
         return;
       }
-      localStorage.setItem(PAT_STORAGE_KEY, pat);
+      if (syncInput) syncInput.value = pat;
 
       const statusEl = document.getElementById('syncProgressStatus');
       const execBtn = document.getElementById('btnExecuteSync');
       if (execBtn) execBtn.disabled = true;
-      if (statusEl) statusEl.innerText = '동기화 시작 중... (0 / ' + customs.length + ')';
+      if (statusEl) statusEl.innerText = '토큰 인증 확인 중...';
 
       try {
+        // 0. Pre-verify token before uploading
+        const authRes = await fetch('https://api.github.com/user', {
+          cache: 'no-store',
+          headers: {
+            'Accept': 'application/vnd.github.v3+json',
+            'Authorization': 'Bearer ' + pat,
+          }
+        });
+        if (!authRes.ok) {
+          if (authRes.status === 401) {
+            throw new Error('Bad credentials — 입력된 토큰이 만료·폐기되었거나 잘못되었습니다. [👁️] 버튼으로 실제 입력값을 확인하고 [지우기] 후 새 토큰을 붙여넣어 주세요.');
+          }
+          const authErr = await authRes.json().catch(() => ({}));
+          throw new Error('토큰 인증 실패 (' + authRes.status + '): ' + (authErr.message || authRes.statusText));
+        }
+        localStorage.setItem(PAT_STORAGE_KEY, pat);
+
         let currentManifest = [];
         let manifestSha = null;
 
         // 1. Fetch current reports.json
-        const mRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json?ref=main', {
+        const mRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json?ref=main&t=' + Date.now(), {
+          cache: 'no-store',
           headers: {
             'Accept': 'application/vnd.github.v3+json',
-            'Authorization': 'token ' + pat,
+            'Authorization': 'Bearer ' + pat,
           }
         });
         if (mRes.ok) {
@@ -2227,22 +2616,41 @@
           currentManifest = [...INITIAL_REPORTS];
         }
 
-        // 2. Commit each custom report HTML file
+        // Skip reports already present in authoritative manifest
+        const existingRemoteKeys = new Set(currentManifest.map(m => (m.title || '') + '___' + (m.date || '')));
+        const existingRemoteIds = new Set(currentManifest.map(m => m.id));
+        const pendingCustoms = customs.filter(c => c && !existingRemoteIds.has(c.id) && !existingRemoteKeys.has((c.title || '') + '___' + (c.date || '')));
+
+        if (pendingCustoms.length === 0) {
+          remoteReports = currentManifest;
+          remoteReportsLoaded = true;
+          localStorage.removeItem(STORAGE_KEY);
+          closeSyncModal();
+          updateCounts();
+          renderReports();
+          checkLocalReports();
+          showToast('선택된 로컬 보고서가 이미 GitHub 중앙 목록에 모두 반영되어 정리되었습니다.');
+          return;
+        }
+
+        // 2. Commit each unsynced custom report HTML file
         const newManifestItems = [];
-        for (let i = 0; i < customs.length; i++) {
-          const rep = customs[i];
-          if (statusEl) statusEl.innerText = '커밋 중: ' + rep.title + ' (' + (i + 1) + '/' + customs.length + ')';
+        for (let i = 0; i < pendingCustoms.length; i++) {
+          const rep = pendingCustoms[i];
+          if (statusEl) statusEl.innerText = '커밋 중: ' + rep.title + ' (' + (i + 1) + '/' + pendingCustoms.length + ')';
 
           const fileName = rep.date + '_' + rep.title.replace(/[^a-zA-Z0-9가-힣_-]/g, '_') + '.html';
           const filePath = 'reports/' + rep.category + '/' + fileName;
+          const encodedFilePath = filePath.split('/').map(encodeURIComponent).join('/');
           const contentBase64 = btoa(unescape(encodeURIComponent(rep.htmlContent || '')));
 
           // Check if file already exists
           let fileSha = null;
-          const fRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + filePath + '?ref=main', {
+          const fRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + encodedFilePath + '?ref=main', {
+            cache: 'no-store',
             headers: {
               'Accept': 'application/vnd.github.v3+json',
-              'Authorization': 'token ' + pat,
+              'Authorization': 'Bearer ' + pat,
             }
           });
           if (fRes.ok) {
@@ -2257,12 +2665,12 @@
           };
           if (fileSha) putBody.sha = fileSha;
 
-          const uploadRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + filePath, {
+          const uploadRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + encodedFilePath, {
             method: 'PUT',
             headers: {
               'Accept': 'application/vnd.github.v3+json',
               'Content-Type': 'application/json',
-              'Authorization': 'token ' + pat,
+              'Authorization': 'Bearer ' + pat,
             },
             body: JSON.stringify(putBody),
           });
@@ -2277,6 +2685,7 @@
             title: rep.title,
             category: rep.category,
             date: rep.date,
+            provider: rep.provider || 'PLATTS',
             summary: rep.summary,
             tags: rep.tags || ['석유화학', '시황'],
             author: rep.author || '석유화학시황팀',
@@ -2304,18 +2713,23 @@
         };
         if (manifestSha) mPutBody.sha = manifestSha;
 
-        await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json', {
+        const mPutRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json', {
           method: 'PUT',
           headers: {
             'Accept': 'application/vnd.github.v3+json',
             'Content-Type': 'application/json',
-            'Authorization': 'token ' + pat,
+            'Authorization': 'Bearer ' + pat,
           },
           body: JSON.stringify(mPutBody),
         });
+        if (!mPutRes.ok) {
+          const mErr = await mPutRes.json().catch(() => ({}));
+          throw new Error('reports.json 갱신 실패: ' + (mErr.message || mPutRes.statusText));
+        }
 
         // 4. Update memory and clear customs
         remoteReports = mergedManifest;
+        remoteReportsLoaded = true;
         localStorage.removeItem(STORAGE_KEY);
         closeSyncModal();
         updateCounts();
@@ -2365,8 +2779,7 @@
 
       // 1. Push to GitHub if requested
       if (pushToGithub) {
-        let pat = document.getElementById('ghPatInput').value.trim();
-        if (!pat) pat = localStorage.getItem(PAT_STORAGE_KEY) || '';
+        let pat = normalizePat(document.getElementById('ghPatInput').value || localStorage.getItem(PAT_STORAGE_KEY) || '');
         if (!pat) {
           pat = prompt('모든 기기(스마트폰, 다른 PC)에 실시간으로 공유 발행하려면 작성자 권한(GitHub 토큰)이 필요합니다.\n관리자로부터 받은 [팀원 작성용 링크]로 접속하셨거나 토큰이 있다면 입력해주세요:');
           if (!pat) {
@@ -2374,7 +2787,7 @@
             saveReport(false);
             return;
           }
-          pat = pat.trim();
+          pat = normalizePat(pat);
           localStorage.setItem(PAT_STORAGE_KEY, pat);
           if (document.getElementById('ghPatInput')) document.getElementById('ghPatInput').value = pat;
         }
@@ -2383,14 +2796,16 @@
         try {
           const fileName = date + '_' + title.replace(/[^a-zA-Z0-9가-힣_-]/g, '_') + '.html';
           const filePath = 'reports/' + category + '/' + fileName;
+          const encodedFilePath = filePath.split('/').map(encodeURIComponent).join('/');
           const contentBase64 = btoa(unescape(encodeURIComponent(html)));
 
           // Check if file already exists
           let fileSha = null;
-          const fRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + filePath + '?ref=main', {
+          const fRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + encodedFilePath + '?ref=main&t=' + Date.now(), {
+            cache: 'no-store',
             headers: {
               'Accept': 'application/vnd.github.v3+json',
-              'Authorization': 'token ' + pat,
+              'Authorization': 'Bearer ' + pat,
             }
           });
           if (fRes.ok) {
@@ -2405,12 +2820,12 @@
           };
           if (fileSha) putBody.sha = fileSha;
 
-          const res = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + filePath, {
+          const res = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/' + encodedFilePath, {
             method: 'PUT',
             headers: {
               'Accept': 'application/vnd.github.v3+json',
               'Content-Type': 'application/json',
-              'Authorization': 'token ' + pat,
+              'Authorization': 'Bearer ' + pat,
             },
             body: JSON.stringify(putBody),
           });
@@ -2418,7 +2833,6 @@
           if (!res.ok) {
             const err = await res.json().catch(() => ({}));
             showToast('GitHub 파일 커밋 실패: ' + (err.message || res.statusText));
-            // Save to localStorage as fallback
             const customs = getCustomReports();
             customs.unshift(newReport);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(customs));
@@ -2431,10 +2845,11 @@
           try {
             let manifest = [];
             let manifestSha = null;
-            const mRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json?ref=main', {
+            const mRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json?ref=main&t=' + Date.now(), {
+              cache: 'no-store',
               headers: {
                 'Accept': 'application/vnd.github.v3+json',
-                'Authorization': 'token ' + pat,
+                'Authorization': 'Bearer ' + pat,
               }
             });
             if (mRes.ok) {
@@ -2454,7 +2869,7 @@
               }
             }
             if (!Array.isArray(manifest) || manifest.length === 0) {
-              manifest = [...INITIAL_REPORTS];
+              manifest = [...(remoteReportsLoaded ? remoteReports : INITIAL_REPORTS)];
             }
 
             const item = {
@@ -2469,7 +2884,6 @@
               filePath: './' + filePath,
             };
 
-            // Also post to central server backend if available
             try {
               fetch('/api/reports', {
                 method: 'POST',
@@ -2495,18 +2909,21 @@
             };
             if (manifestSha) mPutBody.sha = manifestSha;
 
-            await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json', {
+            const mPutRes = await fetch('https://api.github.com/repos/jduck02/petro-report/contents/reports.json', {
               method: 'PUT',
               headers: {
                 'Accept': 'application/vnd.github.v3+json',
                 'Content-Type': 'application/json',
-                'Authorization': 'token ' + pat,
+                'Authorization': 'Bearer ' + pat,
               },
               body: JSON.stringify(mPutBody)
             });
+            if (!mPutRes.ok) {
+              console.warn('reports.json update warning:', mPutRes.status);
+            }
 
             remoteReports = updatedManifest;
-            // Since it's committed to GitHub, remove from local customs to avoid duplicate
+            remoteReportsLoaded = true;
             const updatedCustoms = getCustomReports().filter(c => c.id !== newReport.id && (c.title + '___' + c.date) !== (newReport.title + '___' + newReport.date));
             localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedCustoms));
           } catch(manifestErr) {
@@ -2514,15 +2931,14 @@
           }
 
           showToast('GitHub 커밋 및 중앙 목록(reports.json) 갱신 완료! 모든 기기에서 즉시 공유됩니다.');
+          setTimeout(() => { fetchRemoteReports(false); }, 1200);
         } catch(e) {
           showToast('GitHub 통신 오류: ' + e.message);
-          // Save locally
           const customs = getCustomReports();
           customs.unshift(newReport);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(customs));
         }
       } else {
-        // Local only save
         const customs = getCustomReports();
         customs.unshift(newReport);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(customs));
@@ -2539,6 +2955,15 @@
       if (e.key === 'Escape') {
         closeModal();
         closeSyncModal();
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      fetchRemoteReports(false);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        fetchRemoteReports(false);
       }
     });
 
@@ -2570,6 +2995,9 @@
       } catch (e) {
         console.error('renderReports err:', e);
       }
+      setInterval(() => {
+        fetchRemoteReports(false);
+      }, 60000);
     };
   </script>
 </body>
