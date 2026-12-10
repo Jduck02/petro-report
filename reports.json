@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1796946106117",
+    "title": "PLATTS 일간 보고 | 2026-12-10",
+    "category": "daily",
+    "date": "2026-12-11",
+    "provider": "PLATTS",
+    "summary": "납사 보합권·스티렌과 벤젠 상승으로 가중 차액 소폭 확대 · LPG와 혼합자일렌 약세",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-11_PLATTS_일간_보고___2026-12-10.html"
+  },
+  {
     "id": "user-1796865209450",
     "title": "PLATTS 일간 보고 | 2026-12-09",
     "category": "daily",
