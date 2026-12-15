@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026.12.15 아시아 원유·석유화학 데일리 시황</title>
+<style>
+@font-face {
+  font-family:Pretendard;
+  src:local("Pretendard");
+  font-display:swap;
+}
+:root {
+  --navy:#0b1930;
+  --navy2:#18345e;
+  --blue:#3679ec;
+  --teal:#0c948a;
+  --red:#dc5267;
+  --ink:#14253e;
+  --muted:#64748b;
+  --line:#dde6f0;
+  --glass:rgba(255,255,255,.83);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:linear-gradient(145deg,#eaf1f9,#f7f9fd 48%,#eaf0f8);
+  color:var(--ink);
+  font:14px/1.65 Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+button { font:inherit; }
+.wrap { max-width:1360px; margin:auto; padding:25px; }
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:40px 42px;
+  border-radius:24px;
+  color:#fff;
+  background:radial-gradient(circle at 85% 0%,#315394 0%,transparent 34%),linear-gradient(125deg,#09172b,#142d52 65%,#1b4277);
+  box-shadow:0 22px 45px rgba(8,25,52,.20);
+}
+.hero:after {
+  content:"";
+  position:absolute;
+  width:360px;
+  height:360px;
+  right:-155px;
+  bottom:-230px;
+  border-radius:50%;
+  border:60px solid rgba(255,255,255,.04);
+  pointer-events:none;
+}
+.eyebrow { letter-spacing:.13em; text-transform:uppercase; font-size:11px; font-weight:800; color:#91c7ff; }
+.hero h1 { font-size:clamp(26px,3vw,39px); margin:8px 0 5px; letter-spacing:-.045em; line-height:1.3; }
+.hero .date { font-size:13px; color:#b8cee9; }
+.hero h2 { font-size:21px; color:#fff; margin:25px 0 8px; }
+.hero p { max-width:1040px; margin:0; color:#dceafa; font-size:15px; }
+.pills { display:flex; gap:9px; flex-wrap:wrap; margin-top:21px; }
+.pill {
+  border:1px solid rgba(255,255,255,.21);
+  background:rgba(255,255,255,.10);
+  backdrop-filter:blur(9px);
+  padding:7px 12px;
+  border-radius:10px;
+  font-weight:700;
+  font-size:12px;
+}
+.nav {
+  position:sticky;
+  top:10px;
+  z-index:10;
+  display:flex;
+  gap:5px;
+  align-items:center;
+  overflow-x:auto;
+  white-space:nowrap;
+  margin:17px 0;
+  padding:8px;
+  background:var(--glass);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(193,209,228,.75);
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(18,40,75,.08);
+}
+.nav a,.nav button {
+  border:0;
+  border-radius:8px;
+  padding:9px 11px;
+  background:transparent;
+  color:#203756;
+  text-decoration:none;
+  font-weight:750;
+  font-size:12px;
+  cursor:pointer;
+}
+.nav a:hover,.nav button:hover { background:#e9f1ff; color:#235fca; }
+.nav .print { margin-left:auto; background:#112b50; color:#fff; }
+section {
+  scroll-margin-top:90px;
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(205,217,232,.82);
+  border-radius:18px;
+  box-shadow:0 6px 20px rgba(17,41,77,.05);
+  padding:26px;
+  margin:17px 0;
+}
+section h2 { margin:0 0 14px; font-size:21px; letter-spacing:-.035em; color:var(--navy); }
+section h3 { margin:0 0 8px; font-size:16px; color:var(--navy2); }
+.sub { font-size:12px; font-weight:500; color:var(--muted); }
+.holiday { color:#d22639; font-size:11pt; }
+.notice {
+  margin:12px 0;
+  padding:12px 15px;
+  background:#f0f5fc;
+  border-left:3px solid #6d9fea;
+  border-radius:8px;
+  font-size:12px;
+  color:#415775;
+}
+.weightbar { display:flex; overflow:hidden; height:14px; border-radius:99px; background:#dce5f0; margin:17px 0 12px; }
+.weightbar span { height:100%; flex-shrink:0; }
+.chips { display:flex; gap:7px; flex-wrap:wrap; }
+.chip {
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:5px 9px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  font-size:11px;
+  font-weight:700;
+}
+.dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+.stat { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:19px 0; }
+.stat article { border-radius:12px; padding:14px 17px; background:#f2f6fc; border:1px solid #dfe8f5; }
+.stat small { display:block; color:var(--muted); font-weight:700; }
+.stat strong { font-size:22px; color:#173b75; }
+.chartcard { border:1px solid var(--line); border-radius:13px; background:#fff; padding:16px; }
+.charttop { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.charttop strong { color:#243b59; }
+.controls { display:flex; gap:5px; }
+.controls button {
+  border:1px solid #d4dfec;
+  border-radius:7px;
+  background:white;
+  color:#465d79;
+  font-size:12px;
+  font-weight:800;
+  padding:5px 12px;
+  cursor:pointer;
+}
+.controls button.active { background:#234f9c; color:#fff; border-color:#234f9c; }
+.plot { position:relative; height:275px; margin-top:10px; }
+canvas { display:block; width:100%; height:100%; }
+.legend { display:flex; gap:12px; flex-wrap:wrap; margin:10px 0; font-size:12px; font-weight:650; }
+.legend label { cursor:pointer; display:flex; gap:6px; align-items:center; }
+.legend input { accent-color:#315eae; }
+.legend .square { width:11px; height:11px; display:inline-block; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+.group-title {
+  margin:24px 0 10px;
+  padding-bottom:7px;
+  border-bottom:2px solid #dce6f3;
+  color:var(--navy2);
+  font-size:15px;
+  font-weight:850;
+}
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:10px; }
+.kpi {
+  background:#fff;
+  border:1px solid var(--line);
+  border-top:3px solid #8facd4;
+  border-radius:11px;
+  padding:13px;
+  box-shadow:0 3px 8px rgba(15,34,66,.035);
+}
+.kpi.upmove { border-top-color:var(--red); }
+.kpi.downmove { border-top-color:var(--teal); }
+.kpi .name { font-weight:800; min-height:35px; line-height:1.35; }
+.kpi .price { font-size:21px; font-weight:850; letter-spacing:-.025em; min-height:34px; }
+.kpi .symbol { display:block; margin-top:7px; font-size:11px; color:var(--muted); }
+.kpi .delta { font-size:12px; font-weight:800; min-height:19px; }
+.rising { color:#d34a61; }
+.falling { color:#07847c; }
+.unchanged { color:#697990; }
+.spread-badge {
+  margin-top:9px;
+  padding:6px 7px;
+  border-radius:8px;
+  color:#1c509b;
+  font-size:11px;
+  text-align:center;
+  font-weight:850;
+  background:linear-gradient(145deg,#f9fcff,#e7f0ff);
+  border:1px solid #b9d1fb;
+  box-shadow:inset 0 1px 2px #fff,0 3px 7px rgba(43,97,177,.13);
+}
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.pane { background:#f7fafd; border:1px solid var(--line); padding:18px; border-radius:12px; }
+.market-list { margin:0; padding-left:19px; }
+.market-list li { padding:9px 0; border-bottom:1px solid #dce4ee; font-size:12px; color:#475970; }
+.market-list li:last-child { border:0; }
+.market-list strong { color:#1e467e; }
+.drivers ul { margin:8px 0 16px; padding-left:20px; }
+.drivers li { margin:6px 0; }
+.outlook { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.outlook ul { margin:0; padding-left:19px; }
+.outlook li { padding:10px 0; border-bottom:1px solid var(--line); font-size:13px; }
+.outlook li:last-child { border-bottom:0; }
+.outlook strong { color:#163765; }
+.indicator-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.mini .plot { height:215px; }
+.mini p { font-size:12px; color:#4f6178; margin:9px 0 0; }
+footer { text-align:center; padding:22px; color:#74839a; font-size:11px; }
+@media(max-width:800px) {
+  .wrap { padding:11px; }
+  .hero { padding:26px; }
+  section { padding:18px; }
+  .two,.indicator-grid,.outlook { grid-template-columns:1fr; }
+  .stat { grid-template-columns:1fr; }
+}
+@media print {
+  body { background:white; }
+  .wrap { max-width:none; padding:0; }
+  .hero { box-shadow:none; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .nav,.controls,.legend input { display:none; }
+  section { box-shadow:none; break-inside:avoid; }
+  .kpi,.pill,.weightbar,.spread-badge,.legend .square {
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header class="hero">
+  <div class="eyebrow">Asia-Pacific · Crude &amp; Petrochemicals · Executive Daily</div>
+  <h1>아시아 원유·석유화학 데일리 시황</h1>
+  <div class="date">평가 기준 2026년 12월 15일 화요일 · 보고일 2026년 12월 16일 수요일 08:38 한국시간</div>
+  <h2>납사 하락에 여천NCC 가중 차액 확대 · 방향족 반등, 북아시아 LPG 급락</h2>
+  <p>일본 도착 납사는 전 평가일 대비 $10.75/mt 하락한 $792.50/mt를 기록함. 에틸렌·프로필렌·부타디엔은 보합이었으나 스티렌·벤젠·톨루엔·IS-XL은 상승함. 지정 가중치 합산 차액은 $242.71/mt로 전일 대비 $8.93/mt 확대됨. 북아시아 프로판과 부탄은 각각 $60.50/mt, $71.50/mt 하락함. 호르무즈 해협 통항은 최신 확인일인 12월 13일 12척으로, 14일 선박 피격에 따른 물류 위험이 지속됨.</p>
+  <div class="pills">
+    <span class="pill">납사 C+F Japan $792.50/mt</span>
+    <span class="pill">에틸렌–납사 표시 차액 $352.50/mt</span>
+    <span class="pill">에틸렌 조정 차액 $342.50/mt</span>
+    <span class="pill">여천NCC 가중 평균 $242.71/mt</span>
+  </div>
+</header>
+
+<nav class="nav" aria-label="보고서 빠른 이동">
+  <a href="#avg">평균 SPREAD</a>
+  <a href="#summary">1. 일간 시황 요약</a>
+  <a href="#drivers">2. 핵심 변동 요인</a>
+  <a href="#outlook">3. 단기 가격 전망</a>
+  <a href="#additional">4. 추가 주요 정보</a>
+  <a href="#top">↑ 한번에 보기</a>
+  <button class="print" type="button" onclick="window.print()">인쇄 / PDF</button>
+</nav>
+
+<section id="avg">
+  <h2>평균 SPREAD <span class="sub">지정 생산 가중치 · USD/mt</span></h2>
+  <div class="weightbar" aria-label="에틸렌 30, 프로필렌 18, 벤젠 6, 스티렌 5, 부타디엔 4, 톨루엔 3, MTBE 2, XL 2, 기타 31퍼센트">
+    <span style="width:30%;background:#3779e9"></span>
+    <span style="width:18%;background:#e9a73e"></span>
+    <span style="width:6%;background:#21a480"></span>
+    <span style="width:5%;background:#e65d72"></span>
+    <span style="width:4%;background:#8a68d9"></span>
+    <span style="width:3%;background:#29b3c1"></span>
+    <span style="width:2%;background:#76869c"></span>
+    <span style="width:2%;background:#d36eae"></span>
+    <span style="width:31%;background:#c7d1df"></span>
+  </div>
+  <div class="chips">
+    <span class="chip"><i class="dot" style="background:#3779e9"></i>에틸렌 30%</span>
+    <span class="chip"><i class="dot" style="background:#e9a73e"></i>프로필렌 18%</span>
+    <span class="chip"><i class="dot" style="background:#21a480"></i>벤젠 6%</span>
+    <span class="chip"><i class="dot" style="background:#e65d72"></i>SM 5%</span>
+    <span class="chip"><i class="dot" style="background:#8a68d9"></i>BD 4%</span>
+    <span class="chip"><i class="dot" style="background:#29b3c1"></i>톨루엔 3%</span>
+    <span class="chip"><i class="dot" style="background:#76869c"></i>MTBE 2%</span>
+    <span class="chip"><i class="dot" style="background:#d36eae"></i>XL 2%</span>
+    <span class="chip"><i class="dot" style="background:#c7d1df"></i>기타 31%</span>
+  </div>
+
+  <div class="stat">
+    <article><small>12월 15일 평균 차액</small><strong id="avgLatest">$242.71/mt</strong></article>
+    <article><small>12월 14일 평균 차액</small><strong id="avgPrevious">$233.77/mt</strong></article>
+    <article><small>일간 변화</small><strong id="avgChange">+$8.93/mt</strong></article>
+  </div>
+
+  <div class="chartcard">
+    <div class="charttop">
+      <strong>일별 가중 평균 차액 · 최근 평가 영업일 기준</strong>
+      <div class="controls" data-chart="avg">
+        <button type="button" data-days="7">7영업일</button>
+        <button type="button" data-days="30">30영업일</button>
+        <button type="button" class="active" data-days="90">90영업일</button>
+      </div>
+    </div>
+    <div class="plot"><canvas id="avgChart" role="img" aria-label="제품 가중 평균 납사 대비 차액"></canvas></div>
+    <div class="sub" id="avgStatus"></div>
+  </div>
+  <div class="notice">계산식: 각 제품의 동일 평가일 가격에서 납사 PAAAD00을 차감하고 지정 가중치를 곱하여 합산함. 에틸렌의 평균 지표 기여분에 한해 AAOTM00 가격에서 $10/mt를 먼저 차감함. 기타 31%는 납사 자체를 기준가격으로 사용하므로 기여분은 0임. 표시 가중치 합계가 101%이므로 정규화한 100% 평균이 아닌 <strong>지정 가중치 합산 차액</strong>임. 생산원가·실제 판매구성·물류비를 반영한 영업이익률은 아님.</div>
+</section>
+
+<section id="prices">
+  <h2>일간 주요 가격 <span class="sub holiday">PLATTS HOLIDAY PUBLICATION SCHEDULE에 따라 일부 가격 미고시</span></h2>
+  <div class="group-title">① 원유 &amp; 원료 · 7개</div>
+  <div class="kpis" id="rawCards"></div>
+  <div class="group-title">② 제품 · 7개</div>
+  <div class="kpis" id="productCards"></div>
+  <div class="group-title">③ 유도품 · 4개</div>
+  <div class="kpis" id="polymerCards"></div>
+  <div class="notice">제품 카드의 스프레드는 12월 15일 표시 평가가격 − 일본 도착 납사 $792.50/mt임. 에틸렌 카드에는 일반 표시 차액을 적용하며 여천NCC 평균 지표에만 별도 $10/mt 차감을 적용함. FOB·CFR 및 지역이 다른 가격의 단순 차액으로, 동일 인도조건의 실현 마진은 아님. 에탄 가격 단위는 미국 센트/갤런이며 다른 원료와 직접 비교하지 않음. ICE Brent는 지정 심볼 XILL001만 사용하며 12월 15일 가격란은 공란으로 표시함.</div>
+</section>
+
+<section id="spreads">
+  <h2>제품별 납사 대비 차액 <span class="sub">동일 평가일 · USD/mt</span></h2>
+  <div class="chartcard">
+    <div class="charttop">
+      <strong>에틸렌 · 프로필렌 · 부타디엔 · 벤젠 · 스티렌</strong>
+      <div class="controls" data-chart="spread">
+        <button type="button" data-days="7">7영업일</button>
+        <button type="button" data-days="30">30영업일</button>
+        <button type="button" class="active" data-days="90">90영업일</button>
+      </div>
+    </div>
+    <div class="plot"><canvas id="spreadChart" role="img" aria-label="제품별 납사 대비 가격 차액과 에틸렌 250달러 참고선"></canvas></div>
+    <div class="legend" id="seriesLegend"></div>
+    <div class="sub" id="spreadStatus"></div>
+  </div>
+  <div class="notice">12월 15일 에틸렌 표시 차액은 $352.50/mt로 $250/mt 참고선보다 $102.50/mt 높음. 여천NCC 평균 지표 산식의 에틸렌 조정 차액은 $342.50/mt임. $250/mt 선은 통합형 납사 크래커의 참고 손익분기 수준이며 설비별 실제 손익분기점은 다름.</div>
+</section>
+
+<section id="summary">
+  <h2>1. 일간 시황 요약</h2>
+  <div class="two">
+    <div class="pane"><h3>원유 · 원료</h3><ul class="market-list" id="rawSummary"></ul></div>
+    <div class="pane"><h3>제품 · 유도품</h3><ul class="market-list" id="productSummary"></ul></div>
+  </div>
+</section>
+
+<section id="drivers" class="drivers">
+  <h2>2. 핵심 변동 요인</h2>
+  <div class="two">
+    <div class="pane">
+      <h3 class="rising">상승 요인 · Bullish</h3>
+      <strong>[공급 측면 / Supply Side]</strong>
+      <ul>
+        <li>12월 14일 호르무즈 해협에서 LNG선 피격 및 화재 발생으로 선박 운항·보험 부담이 지속됨. 중동산 원유와 원료의 도착 일정 불확실성이 가격 하단을 지지함.</li>
+        <li>한국 크래커 감산과 역내 설비 정비로 근월 에틸렌·프로필렌 현물 공급이 제한됨. 태국 크래커 재가동 전까지 공급 여력은 제한적임.</li>
+        <li>북중국 부타디엔 생산 차질과 기상에 따른 운송 지연으로 즉시 공급 가능한 화물이 줄어듦. 한국 FOB 가격이 보합을 유지함.</li>
+        <li>중동산 PE의 우회 운송으로 아시아 도착 일정이 길어지고 변동성이 커짐. 일부 수입 화물의 즉시 공급 확대를 제한함.</li>
+      </ul>
+      <strong>[수요 측면 / Demand Side]</strong>
+      <ul>
+        <li>한국·일본 석유화학 업체가 1월 하반기 도착 납사 화물을 구매·입찰함. 납사 절대가격 하락에도 근월 현물 수요가 가격 하단을 지지함.</li>
+        <li>중국 동부 항구의 벤젠 재고가 2주 연속 줄고 스티렌 재고도 감소함. 벤젠과 스티렌 가격이 각각 $9.33/mt, $9/mt 상승함.</li>
+        <li>미국 에탄 수출과 크래커 원료 수요가 지속됨. 공급과 수요가 근접한 가운데 에탄 평가가격이 0.375¢/gal 상승함.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3 class="falling">하락 요인 · Bearish</h3>
+      <strong>[공급 측면 / Supply Side]</strong>
+      <ul>
+        <li>중동산 원유의 우회 선적과 일부 수출 회복으로 향후 가용 물량 증가 기대가 형성됨. 해상 위험에도 원유 선물의 상승을 제한함.</li>
+        <li>중국 PE 설비 재가동 계획과 PP 신규 증설로 유도품의 판매 가능 물량이 늘어날 가능성이 커짐. 가격 인상 여력이 제한됨.</li>
+        <li>한국 자일렌 수출이 11월 전월 대비 약 41% 감소하고 역내 IS-XL 공급이 수요를 웃돈다는 평가가 나옴. 당일 반등에도 추가 상승을 제한함.</li>
+      </ul>
+      <strong>[수요 측면 / Demand Side]</strong>
+      <ul>
+        <li>연말 석유화학 구매가 필요 물량 중심에 머물고 휘발유 혼합 수요가 약함. 납사는 전일 대비 $10.75/mt 하락함.</li>
+        <li>프로판과 부탄의 상대적으로 높은 원료비로 혼합 원료 크래커의 LPG 구매 유인이 낮아짐. 북아시아 프로판과 부탄 가격이 각각 $60.50/mt, $71.50/mt 하락함.</li>
+        <li>PE·PP 가공업체의 발주가 제한되고 신규 공급 부담이 지속됨. HDPE·PP·LLDPE는 보합, LDPE는 $10/mt 하락함.</li>
+        <li>세계 원유 재고 증가 예상과 연말 투자 포지션 축소로 원유 위험 프리미엄이 약해짐. 12월 15일 WTI는 $1.44/b 하락함.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <h2>3. 단기 가격 전망 <span class="sub">12월 15일 평가 및 최근 단기 전망 기준 · 향후 1~2주</span></h2>
+  <div class="outlook">
+    <div class="pane">
+      <h3>원유 · 원료</h3>
+      <ul>
+        <li><strong>WTI</strong> - 약보합 : 세계 원유 공급 증가와 재고 축적 예상으로 반등 폭이 제한됨. 중동 선박 피격은 급락을 완화함.</li>
+        <li><strong>ICE Brent</strong> - 약보합 : 향후 원유 가용 물량 증가와 약한 정제마진이 가격을 압박함. 호르무즈 통항 위험은 가격 하단을 지지함.</li>
+        <li><strong>Dubai</strong> - 보합 : 해협 운송 위험이 중동산 원유 가격을 지지함. 우회 선적 확대와 아시아 정유사의 가격 민감도가 상승을 제한함.</li>
+        <li><strong>Naphtha C+F Japan</strong> - 보합 : 1월 도착 화물 구매가 근월 가격을 지지함. 연말 구매 둔화와 대체 공급 유입이 추가 상승을 제한함.</li>
+        <li><strong>Ethane US</strong> - 보합 : 수출·크래커 수요가 가격을 지지함. 충분한 재고와 일부 수출 터미널의 선적 지연 가능성이 상승 폭을 제한함.</li>
+        <li><strong>C3 LPG CFR North Asia</strong> - 약보합 : 당일 큰 폭의 하락과 납사 대비 높은 가격이 석유화학 원료 수요를 제한함. 겨울철 수요와 중동 선적 위험이 추가 하락을 완화함.</li>
+        <li><strong>C4 LPG CFR North Asia</strong> - 약보합 : 급락 이후 높은 상대가격이 구매 확대를 제한함. 겨울철 부탄 혼합 수요가 가격 하단을 지지함.</li>
+      </ul>
+    </div>
+    <div class="pane">
+      <h3>제품 · 유도품</h3>
+      <ul>
+        <li><strong>Ethylene CFR NE Asia</strong> - 보합 : 크래커 감산으로 즉시 공급이 제한됨. 제한적인 현물 거래와 PE 구매 부진으로 상승 폭이 제한됨.</li>
+        <li><strong>Propylene FOB Korea</strong> - 보합 : 크래커 감산이 공급을 제한함. LPG 가격 하락에 따른 생산 재개 가능성과 PP 수요 부진이 상승을 제한함.</li>
+        <li><strong>Butadiene FOB Korea</strong> - 강보합 : 생산 차질과 운송 지연으로 근월 화물 확보 부담이 이어짐. 유도품 수요 회복이 제한돼 상승 속도는 완만할 것으로 판단함.</li>
+        <li><strong>Styrene FOB Korea</strong> - 강보합 : 중국 항구 재고 감소와 벤젠 반등이 가격을 지지함. 폴리스티렌 구매자의 높은 원료비 저항은 상승 폭을 제한함.</li>
+        <li><strong>Benzene FOB Korea</strong> - 강보합 : 중국 항구 재고 감소와 현물 거래가격 상승이 근월 가격을 지지함. 향후 정유·방향족 설비 가동 확대가 상승을 제한함.</li>
+        <li><strong>Toluene FOB Korea</strong> - 약보합 : 현물 거래가 적고 휘발유 혼합 수요가 약함. 당일 소폭 반등에도 구매 확대 동력은 제한적임.</li>
+        <li><strong>IS-XL FOB Korea</strong> - 보합 : 당일 가격 반등과 일부 자일렌 수출 감소가 가격을 지지함. 역내 공급 여유와 약한 혼합 수요가 추가 상승을 제한함.</li>
+        <li><strong>HDPE Film CFR FE Asia</strong> - 약보합 : 중국 설비 재가동 계획과 약한 연말 수요로 공급 여유가 확대됨. 중동산 화물의 운송 지연이 하락 폭을 완화함.</li>
+        <li><strong>PP Raffia CFR FE Asia</strong> - 약보합 : 아시아 구매가 신중하고 중국산 공급 경쟁이 지속됨. 생산 조정이 당장의 급락을 완화함.</li>
+        <li><strong>LLDPE Butene CFR FE Asia</strong> - 약보합 : 신규 발주와 계절적 농업용 수요가 둔화됨. 충분한 역내 공급이 가격 인상을 제한함.</li>
+        <li><strong>LDPE G-P CFR FE Asia</strong> - 약보합 : 상대적 공급 제약에도 당일 가격 하락과 연말 수요 둔화가 우세함. PE 전반의 구매 관망이 지속됨.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="additional">
+  <h2>4. 추가 주요 정보 <span class="sub">원유 가격 · 호르무즈 해협 통항</span></h2>
+  <div class="indicator-grid">
+    <div class="chartcard mini">
+      <h3>원유 벤치마크 · 최근 평가</h3>
+      <div class="sub">WTI Cushing 근월물 · ICE Brent XILL001 · Dubai 근월물 | USD/bbl</div>
+      <div class="plot"><canvas id="crudeChart" role="img" aria-label="WTI, ICE Brent XILL001 및 Dubai 실제 평가일 가격"></canvas></div>
+      <p>12월 15일 WTI는 $76.08/b로 전일보다 $1.44/b 하락하고 Dubai는 $79.09/b로 $0.08/b 상승함. XILL001의 최신 실제 값은 12월 14일 $84.78/b로, 15일 가격과 동일 날짜의 움직임으로 비교하지 않음.</p>
+    </div>
+    <div class="chartcard mini">
+      <h3>호르무즈 해협 통항</h3>
+      <div class="sub">12월 11~13일 · 확인된 양방향 전체 통항 | 척/일</div>
+      <div class="plot"><canvas id="straitChart" role="img" aria-label="호르무즈 해협 12월 11일 16척, 12일 9척, 13일 12척 통항"></canvas></div>
+      <p>최신 확인 통항은 12월 13일 12척으로 12일 9척보다 3척 증가했으나 11일 16척에는 미달함. 12월 13일까지 7일간 통항은 126척으로 최근 4개월 중 최저 수준임.</p>
+    </div>
+  </div>
+  <div class="notice">통항 차트의 최신 확인 관측일은 12월 13일임. 12월 14~15일 일간 통항량으로 확대 해석하지 않음. 12월 14일 해협 내 선박 피격으로 선박 운항과 화물 도착 일정의 위험이 지속됨.</div>
+</section>
+
+<footer>PLATTS · S&amp;P Global Energy | 2026.12.15 화요일 평가 기준 · 2026.12.16 한국시간 보고 · 사내 경영 판단 참고용</footer>
+</div>
+
+<script>
+"use strict";
+
+const reportDate="2026-12-15";
+const naphtha=792.50;
+
+/*
+  일간 카드: 2026-12-15 실제 평가.
+  XILL001은 2026-12-15 가격이 없으므로 당일 카드 가격을 비워 둠.
+  90영업일 시계열은 이 문서에 제공된 확정 일별 행만 사용함.
+  미제공 날짜를 보간하거나 이전 가격으로 채우지 않음.
+*/
+const items=[
+  ["WTI Cushing Mo01","PCACG00",76.08,-1.44,"USD/bbl","raw","2026-12-15","• 세계 원유 공급 증가와 재고 축적 우려로 $1.44/b 하락함. 중동 해상 공격의 가격 지지 효과는 제한적임."],
+  ["ICE Brent","XILL001",null,null,"USD/bbl","raw","2026-12-15","• 중동 운송 위험이 가격 하단을 지지하는 가운데 향후 공급 증가 예상이 상승을 제한함."],
+  ["Dubai Mo01","PCAAT00",79.09,0.08,"USD/bbl","raw","2026-12-15","• 중동산 원유 선적 위험이 가격을 지지해 $0.08/b 상승함. 우회 수출과 아시아 구매자의 가격 민감도가 상승 폭을 제한함."],
+  ["Naphtha C+F Japan","PAAAD00",792.50,-10.75,"USD/mt","raw","2026-12-15","• 연말 화학제품 구매 둔화와 공급 여유로 $10.75/mt 하락함. 한국·일본의 1월 도착 화물 구매는 가격 하단을 지지함."],
+  ["Ethane US","PMUDB05",24.375,0.375,"US¢/gal","raw","2026-12-15","• 미국 크래커·수출 수요가 가격을 지지해 0.375¢/gal 상승함. 충분한 재고가 추가 상승을 제한함."],
+  ["C3 LPG CFR North Asia","PMAAV00",798.00,-60.50,"USD/mt","raw","2026-12-15","• 납사 대비 높은 원료비와 신중한 석유화학 구매로 프로판 $60.50/mt 하락함. 겨울철 수요는 가격 하단을 지지함."],
+  ["C4 LPG CFR North Asia","PMAAF00",848.00,-71.50,"USD/mt","raw","2026-12-15","• 높은 가격에 대한 구매 저항으로 부탄 $71.50/mt 하락함. 프로판 대비 프리미엄은 $50/mt임."],
+  ["Ethylene CFR NE Asia","AAOTM00",1145,0,"USD/mt","products","2026-12-15","• 근월 공급 제약에도 현물 협의가 제한돼 $1,145/mt 보합임. 납사 하락으로 납사 대비 차액은 확대됨."],
+  ["Propylene Poly Grade FOB Korea","AAUXJ00",1150,0,"USD/mt","products","2026-12-15","• 크래커 감산이 공급을 제한하는 가운데 PP 구매 부진이 추가 상승을 억제함. 한국 FOB 평가 보합임."],
+  ["Butadiene FOB Korea","AAWWM00",1840,0,"USD/mt","products","2026-12-15","• 북중국 생산 차질과 운송 지연이 현물 공급을 제한함. 역내 거래가 제한된 가운데 한국 FOB 평가 보합임."],
+  ["Styrene FOB Korea · 일간","AAMFL00",1182,9,"USD/mt","products","2026-12-15","• 중국 동부 항구 재고 감소와 벤젠 상승으로 한국 FOB 가격 $9/mt 상승함. 유도품 구매자의 원료비 저항은 지속됨."],
+  ["Benzene FOB Korea","PHASM05",939.33,9.33,"USD/mt","products","2026-12-15","• 한국 FOB 현물 거래와 중국 항구 재고 감소로 $9.33/mt 상승함. 납사 하락으로 벤젠–납사 차액도 확대됨."],
+  ["Toluene FOB Korea","PHASO05",882,3,"USD/mt","products","2026-12-15","• 거래가 적은 가운데 $3/mt 상승함. 약한 휘발유 혼합 수요가 가격 상승의 지속성을 제한함."],
+  ["IS-XL FOB Korea","PHAUV00",899,7,"USD/mt","products","2026-12-15","• 현물 거래가 제한된 가운데 $7/mt 반등함. 역내 공급 여유와 한국의 수출 둔화가 상승 폭을 제한함."],
+  ["HDPE Film CFR FE Asia","AATYE00",1100,0,"USD/mt","polymers","2026-12-15","• 가공업체 구매가 필요 물량 중심에 머물러 보합임. 중국 설비 재가동 계획이 가격 인상을 제한함."],
+  ["PP Raffia CFR FE Asia","PHBIK00",1210,0,"USD/mt","polymers","2026-12-15","• 연말 구매 둔화와 중국산 공급 경쟁이 이어짐. 생산 조정으로 평가가격은 보합을 유지함."],
+  ["LLDPE Butene CFR FE Asia","PHAGZ00",1050,0,"USD/mt","polymers","2026-12-15","• 가공업체의 신규 발주가 제한돼 보합임. 충분한 공급이 가격 상승을 억제함."],
+  ["LDPE G-P CFR FE Asia","PHAHT00",1230,-10,"USD/mt","polymers","2026-12-15","• 상대적 공급 제약에도 연말 최종 수요 부진이 우세해 $10/mt 하락함."]
+].map(([name,symbol,price,change,unit,group,date,note])=>({
+  name,symbol,price,change,unit,group,date,note,
+  pct:price!==null&&change!==null&&price-change!==0
+    ? 100*change/(price-change)
+    : null
+}));
+
+const weights={
+  AAOTM00:.30,
+  AAUXJ00:.18,
+  PHASM05:.06,
+  AAMFL00:.05,
+  AAWWM00:.04,
+  PHASO05:.03,
+  PHALF11:.02,
+  PHAUV00:.02
+};
+
+const requiredSymbols=[
+  "PAAAD00","AAOTM00","AAUXJ00","AAWWM00",
+  "PHALF11","AAMFL00","PHASM05","PHASO05","PHAUV00"
+];
+
+/*
+  실제로 확인된 동일 평가일 행만 입력함. 구간 내 빠진 날짜는 표시하지 않으며
+  버튼은 각각 최근 최대 7·30·90개 실제 행을 선택함.
+*/
+const historicalCsv=`
+date,PAAAD00,AAOTM00,AAUXJ00,AAWWM00,PHALF11,AAMFL00,PHASM05,PHASO05,PHAUV00
+2026-08-11,809.5,990,1040,1340,1048.34,1133,949,935,935
+2026-08-12,779.25,1000,1050,1380,1034.62,1128,945,941,935
+2026-08-13,767.125,965,1050,1380,1030.53,1144,943.33,924,934
+2026-08-14,780.875,965,1040,1380,1041.82,1158,960.33,945,953
+2026-08-17,788.25,980,1040,1390,979.17,1171.5,975.67,952.5,957.5
+2026-08-18,798,980,1040,1420,991.41,1181.5,990.33,957.5,965.5
+2026-08-19,811,1020,1050,1440,1006.59,1189.5,1009.67,952.5,971.5
+2026-08-20,823.75,1060,1050,1440,998.23,1195.5,1016.67,947.5,967
+2026-08-21,826.75,1070,1060,1440,1001.64,1206,1021.67,967.5,968.5
+2026-08-24,825.5,1070,1060,1450,985.11,1206,1011.33,950.5,954.5
+2026-08-25,814,1070,1060,1450,977.1,1221,1027,952.5,952.5
+2026-08-26,796.75,1050,1060,1450,953.16,1180.5,991,922.5,913.5
+2026-08-27,810.5,1050,1060,1450,972.81,1191,1006,930.5,917.5
+2026-08-28,827.25,1050,1060,1450,962.46,1207.5,1016,954.5,939
+2026-08-31,859,1100,1080,1470,985.6,1267.5,1066,989.5,984
+2026-09-01,848.5,1135,1110,1490,994.75,1260,1056,1006,995
+2026-09-02,858,1135,1120,1500,1020.24,1292,1085,1041,1013
+2026-09-03,855,1135,1120,1520,1033.13,1312,1091,1071,1014
+2026-09-04,863,1150,1120,1520,1026.77,1312,1099,1064,1009
+2026-09-07,869.5,1180,1120,1520,1056.27,1323,1114,1075,1010
+2026-09-08,894.5,1180,1130,1520,1098.36,1350,1147.33,1106,1085
+2026-09-09,903.75,1180,1160,1520,1095.7,1364,1173.33,1113,1091
+2026-09-10,908.5,1180,1160,1520,1096.24,1409,1212.33,1181,1099
+2026-09-11,968.5,1190,1160,1520,1187.19,1379,1201.67,1194,1100
+2026-09-14,982.375,1190,1160,1520,1173.44,1387,1193.67,1194,1118
+2026-09-15,956.375,1200,1185,1520,1159.92,1400,1192.67,1201,1132
+2026-09-16,941.25,1200,1210,1520,1173.92,1392.5,1197.33,1216,1143
+2026-09-17,920.75,1200,1210,1520,1156.56,1330.5,1159.33,1196,1117
+2026-09-18,902.25,1200,1210,1580,1157.06,1330,1142.33,1186,1067
+2026-09-21,901,1200,1210,1580,1137.35,1328,1145.33,1190,1082
+2026-09-22,905,1200,1210,1580,1133.34,1336,1157,1195,1100
+2026-09-23,894.25,1190,1185,1570,1129.32,1325.5,1138,1164,1074
+2026-09-24,931,1190,1185,1570,1157.4,1373,1175,1221,1119
+2026-09-25,908.5,1190,1185,1570,1151.87,1371,1176.67,1209,1110
+2026-09-28,898.25,1190,1185,1570,1153.17,1365,1176.67,1206,1101
+2026-09-29,878.75,1190,1185,1570,1139.38,1426,1184.67,1190,1104
+2026-09-30,885.5,1160,1185,1570,1149.75,1434,1182.67,1201,1100
+2026-10-01,914.125,1160,1185,1570,1221.33,1409,1171.33,1202,1110
+2026-10-02,909.625,1150,1185,1570,1201.16,1409,1178.33,1211,1113
+2026-10-05,913.875,1150,1185,1570,1168.37,1412,1189.33,1215,1124
+2026-10-06,917.875,1150,1185,1570,1159.67,1424,1184.33,1210,1121
+2026-10-07,936.375,1150,1185,1570,1189.96,1429,1185.33,1213,1133
+2026-10-08,972.125,1150,1240,1570,1213.29,1509,1253.33,1248,1201
+2026-10-09,971.5,1150,1260,1590,1170,1488,1247,1240,1177
+2026-10-12,1006,1150,1300,1590,1173.9,1452,1233,1231,1173
+2026-10-13,996.5,1170,1300,1590,1181.09,1485,1261.33,1233,1172
+2026-10-14,1000.75,1160,1310,1590,1189.86,1485,1272.67,1238,1178
+2026-10-15,988,1160,1310,1590,1166.54,1445,1244,1226,1161
+2026-10-16,976,1160,1300,1600,1143.28,1420.5,1219.67,1217.5,1129
+2026-10-19,995.5,1160,1300,1600,1157.34,1411.5,1207.67,1211.5,1120
+2026-10-20,1009.375,1170,1300,1600,1181.35,1433,1221.67,1216.5,1141
+2026-10-21,994.125,1170,1300,1600,1157.38,1434,1210.67,1215.5,1124
+2026-10-22,1008.375,1170,1300,1600,1151.76,1454,1228.67,1223.5,1137
+2026-10-23,1030.5,1190,1300,1690,1178.3,1472.5,1240.67,1241.5,1159
+2026-10-26,1046.25,1190,1310,1690,1201.26,1502,1245,1254.5,1184
+2026-10-27,1059.25,1200,1330,1690,1220.08,1481,1250.33,1251.5,1195
+2026-10-28,1046,1210,1340,1700,1190.65,1477,1230.33,1251.5,1206
+2026-10-29,1049.25,1230,1350,1740,1165.69,1441,1192.33,1236.5,1204
+2026-10-30,1082.25,1230,1370,1840,1148.15,1485.5,1198.33,1243.5,1223
+2026-11-02,1044.25,1230,1370,1840,1096.01,1472,1178,1224,1177
+2026-11-03,1004.5,1230,1370,1840,1052.85,1410,1126,1162,1137
+2026-11-04,977.75,1240,1370,1840,1033.93,1360,1089,1117,1098
+2026-11-05,896.25,1240,1370,1830,986.67,1310,1030.33,1062,1037
+2026-11-06,928.25,1240,1350,1820,1044.61,1310,1035.33,1062,1054
+2026-12-14,803.25,1145,1150,1840,814.44,1173,930,879,892
+2026-12-15,792.50,1145,1150,1840,822.78,1182,939.33,882,899
+`;
+
+const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{
+  minimumFractionDigits:d,maximumFractionDigits:d
+});
+const signed=(n,d=2)=>(n>0?"+":n<0?"−":"")+fmt(Math.abs(n),d);
+const priceText=item=>{
+  if(item.price===null) return "";
+  return item.unit==="US¢/gal"
+    ? fmt(item.price,3)+" ¢/gal"
+    : "$"+fmt(item.price,item.symbol==="XILL001"?3:2)+"/"+item.unit.split("/")[1];
+};
+const changeText=item=>{
+  if(item.change===null) return "";
+  return signed(item.change,item.symbol==="XILL001"||item.symbol==="PMUDB05"?3:2);
+};
+const avgValue=row=>Object.entries(weights).reduce((total,[symbol,weight])=>
+  total+(row[symbol]-(symbol==="AAOTM00"?10:0)-row.PAAAD00)*weight,0
+);
+
+function parseHistoricalCsv(csv) {
+  const lines=csv.trim().split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  const header=lines.shift().split(",").map(value=>value.trim());
+  if(header[0]!=="date"||
+     header.length!==requiredSymbols.length+1||
+     requiredSymbols.some((symbol,index)=>header[index+1]!==symbol)) {
+    throw new Error("일별 평가가격의 심볼 열 순서가 올바르지 않습니다.");
+  }
+  const parsed=[];
+  lines.forEach((line,index)=>{
+    const cells=line.split(",").map(value=>value.trim());
+    if(cells.length!==header.length) throw new Error(`${index+2}행의 가격 열 개수가 맞지 않습니다.`);
+    const date=cells[0];
+    const dateObject=new Date(date+"T00:00:00Z");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||
+       Number.isNaN(dateObject.getTime())||
+       dateObject.toISOString().slice(0,10)!==date) {
+      throw new Error(`${index+2}행의 날짜가 올바르지 않습니다.`);
+    }
+    if(date>reportDate) return;
+    if(requiredSymbols.some((_,i)=>cells[i+1]===""||
+        !Number.isFinite(Number(cells[i+1]))||
+        Number(cells[i+1])<=0)) return;
+    const row={date};
+    requiredSymbols.forEach((symbol,i)=>row[symbol]=Number(cells[i+1]));
+    parsed.push(row);
+  });
+  parsed.sort((a,b)=>a.date.localeCompare(b.date));
+  for(let i=1;i<parsed.length;i++){
+    if(parsed[i].date===parsed[i-1].date) throw new Error(`${parsed[i].date} 평가일이 중복되었습니다.`);
+  }
+  return parsed.slice(-90);
+}
+
+let observations=[];
+let historyError="";
+try { observations=parseHistoricalCsv(historicalCsv); }
+catch(error) { historyError=error.message; console.error(error); }
+
+for(const item of items){
+  const hasData=item.price!==null;
+  const card=document.createElement("article");
+  card.className="kpi "+(hasData&&item.change>0?"upmove":hasData&&item.change<0?"downmove":"");
+  const cls=!hasData||item.change===0?"unchanged":item.change>0?"rising":"falling";
+  const spread=item.group==="products"&&hasData
+    ? `<div class="spread-badge">스프레드 : ${item.price-naphtha>=0?"+":"-"}$${fmt(Math.abs(item.price-naphtha))}</div>`
+    : "";
+  const deltaHtml=hasData&&item.change!==null
+    ? `${changeText(item)} (${signed(item.pct)}%)` : "";
+  card.innerHTML=`
+    <div class="name">${item.name}</div>
+    <div class="price">${priceText(item)}</div>
+    <div class="delta ${cls}">${deltaHtml}</div>
+    ${spread}
+    <span class="symbol">${item.symbol} · ${item.unit} · ${item.date} 기준</span>`;
+  document.getElementById(item.group==="raw"?"rawCards":
+    item.group==="products"?"productCards":"polymerCards").appendChild(card);
+
+  const summary=document.createElement("li");
+  summary.innerHTML=`<strong>${item.name}${hasData?` · ${priceText(item)} · ${changeText(item)}`:""}</strong><br>${item.note.replace(/^•\s*/,"")}`;
+  document.getElementById(item.group==="raw"?"rawSummary":"productSummary").appendChild(summary);
+}
+
+const series=[
+  {key:"AAOTM00",name:"에틸렌",color:"#3679ec"},
+  {key:"AAUXJ00",name:"프로필렌",color:"#e4a63e"},
+  {key:"AAWWM00",name:"부타디엔",color:"#8864d5"},
+  {key:"PHASM05",name:"벤젠",color:"#139f81"},
+  {key:"AAMFL00",name:"스티렌",color:"#df536b"}
+];
+const active=new Set(series.map(entry=>entry.key));
+
+for(const entry of series){
+  const label=document.createElement("label");
+  const box=document.createElement("input");
+  const square=document.createElement("i");
+  box.type="checkbox";
+  box.checked=true;
+  box.addEventListener("change",()=>{
+    if(box.checked) active.add(entry.key);
+    else active.delete(entry.key);
+    render();
+  });
+  square.className="square";
+  square.style.background=entry.color;
+  label.append(box,square,document.createTextNode(entry.name));
+  document.getElementById("seriesLegend").appendChild(label);
+}
+
+const periods={avg:90,spread:90};
+
+function setup(id){
+  const canvas=document.getElementById(id);
+  const rect=canvas.getBoundingClientRect();
+  const dpr=window.devicePixelRatio||1;
+  const w=Math.max(240,rect.width);
+  const h=Math.max(160,rect.height);
+  canvas.width=Math.round(w*dpr);
+  canvas.height=Math.round(h*dpr);
+  const context=canvas.getContext("2d");
+  context.setTransform(dpr,0,0,dpr,0,0);
+  context.clearRect(0,0,w,h);
+  return {context,w,h};
+}
+
+function drawLine(id,points,options={}){
+  const {context:c,w,h}=setup(id);
+  const left=54,right=18,top=21,bottom=38;
+  const x0=left,x1=w-right,y0=top,y1=h-bottom;
+  const values=points.flatMap(point=>point.values.filter(Number.isFinite));
+  if(Number.isFinite(options.reference)) values.push(options.reference);
+  if(!values.length){
+    c.fillStyle="#64748b";
+    c.font="13px Pretendard, sans-serif";
+    c.textAlign="center";
+    c.fillText("표시할 평가가격이 없습니다.",w/2,h/2);
+    return;
+  }
+  let lo=Math.floor((Math.min(...values)-12)/25)*25;
+  let hi=Math.ceil((Math.max(...values)+12)/25)*25;
+  if(hi<=lo) hi=lo+25;
+  const y=value=>y1-(value-lo)/(hi-lo)*(y1-y0);
+  const x=index=>points.length===1?(x0+x1)/2:x0+(x1-x0)*index/(points.length-1);
+  c.font="11px Pretendard, sans-serif";
+  c.textBaseline="middle";
+  for(let i=0;i<=4;i++){
+    const value=lo+(hi-lo)*i/4,yy=y(value);
+    c.strokeStyle="#e8edf5";
+    c.lineWidth=1;
+    c.beginPath();
+    c.moveTo(x0,yy);
+    c.lineTo(x1,yy);
+    c.stroke();
+    c.fillStyle="#65768c";
+    c.textAlign="right";
+    c.fillText(fmt(value,0),x0-8,yy);
+  }
+  if(Number.isFinite(options.reference)){
+    c.strokeStyle="#9ba9bb";
+    c.setLineDash([5,5]);
+    c.lineWidth=1.5;
+    c.beginPath();
+    c.moveTo(x0,y(options.reference));
+    c.lineTo(x1,y(options.reference));
+    c.stroke();
+    c.setLineDash([]);
+    c.fillStyle="#687c98";
+    c.textAlign="right";
+    c.fillText("$"+fmt(options.reference,0),x1-2,y(options.reference)-10);
+  }
+  const maxLabels=Math.max(2,Math.floor((w-left-right)/82));
+  const labelStep=Math.max(1,Math.ceil(points.length/maxLabels));
+  points.forEach((point,index)=>{
+    if(index%labelStep===0||index===points.length-1){
+      c.fillStyle="#62748c";
+      c.textAlign="center";
+      c.fillText(point.date.slice(5).replace("-","/"),x(index),h-13);
+    }
+  });
+  options.lines.forEach((line,seriesIndex)=>{
+    c.strokeStyle=line.color;
+    c.lineWidth=2.5;
+    c.beginPath();
+    let started=false;
+    points.forEach((point,index)=>{
+      const value=point.values[seriesIndex];
+      if(!Number.isFinite(value)){ started=false; return; }
+      if(!started){ c.moveTo(x(index),y(value)); started=true; }
+      else c.lineTo(x(index),y(value));
+    });
+    c.stroke();
+    const pointRadius=points.length>45?1.7:points.length>15?2.4:3.5;
+    points.forEach((point,index)=>{
+      const value=point.values[seriesIndex];
+      if(!Number.isFinite(value)) return;
+      c.fillStyle="#fff";
+      c.strokeStyle=line.color;
+      c.lineWidth=2;
+      c.beginPath();
+      c.arc(x(index),y(value),pointRadius,0,Math.PI*2);
+      c.fill();
+      c.stroke();
+    });
+  });
+}
+
+function drawBars(id,labels,barSeries,max,unit){
+  const {context:c,w,h}=setup(id);
+  const left=46,right=16,top=23,bottom=51;
+  const xSpan=w-left-right,ySpan=h-top-bottom;
+  c.font="11px Pretendard, sans-serif";
+  c.textBaseline="middle";
+  for(let value=0;value<=max;value+=max/4){
+    const y=top+(max-value)/max*ySpan;
+    c.strokeStyle="#e8edf5";
+    c.beginPath();
+    c.moveTo(left,y);
+    c.lineTo(w-right,y);
+    c.stroke();
+    c.fillStyle="#64748b";
+    c.textAlign="right";
+    c.fillText(fmt(value,0),left-7,y);
+  }
+  labels.forEach((label,index)=>{
+    const center=left+xSpan*(index+.5)/labels.length;
+    const available=xSpan/labels.length;
+    barSeries.forEach((bar,barIndex)=>{
+      const value=bar.values[index];
+      if(!Number.isFinite(value)) return;
+      const barWidth=Math.min(42,available/(barSeries.length+1.3));
+      const x=center+(barIndex-(barSeries.length-1)/2)*(barWidth+4)-barWidth/2;
+      const height=Math.max(0,Math.min(max,value))/max*ySpan;
+      c.fillStyle=bar.color;
+      c.fillRect(x,top+ySpan-height,barWidth,height);
+      c.fillStyle="#243b59";
+      c.font="bold 11px Pretendard, sans-serif";
+      c.textAlign="center";
+      c.fillText(fmt(value,unit==="척"?0:2)+unit,x+barWidth/2,top+ySpan-height-10);
+    });
+    c.fillStyle="#61758e";
+    c.font="11px Pretendard, sans-serif";
+    c.textAlign="center";
+    c.fillText(label,center,h-23);
+  });
+}
+
+function statusText(selected,count){
+  if(historyError) return "시계열 입력 오류: "+historyError;
+  if(!selected.length) return "표시 가능한 동일 평가일 시계열이 없습니다.";
+  return `최근 최대 ${count}개 평가 영업일 중 입력된 ${selected.length}개 동일 평가일 · ${selected[0].date} ~ ${selected[selected.length-1].date} · 미제공일 제외`;
+}
+
+function updateAverageCards(){
+  const latest={PAAAD00:792.50,AAOTM00:1145,AAUXJ00:1150,AAWWM00:1840,
+    PHALF11:822.78,AAMFL00:1182,PHASM05:939.33,PHASO05:882,PHAUV00:899};
+  const previous={PAAAD00:803.25,AAOTM00:1145,AAUXJ00:1150,AAWWM00:1840,
+    PHALF11:814.44,AAMFL00:1173,PHASM05:930,PHASO05:879,PHAUV00:892};
+  const latestAvg=avgValue(latest);
+  const previousAvg=avgValue(previous);
+  document.getElementById("avgLatest").textContent=`$${fmt(latestAvg)}/mt`;
+  document.getElementById("avgPrevious").textContent=`$${fmt(previousAvg)}/mt`;
+  document.getElementById("avgChange").textContent=
+    `${latestAvg-previousAvg<0?"−":"+"}$${fmt(Math.abs(latestAvg-previousAvg))}/mt`;
+}
+
+function render(){
+  updateAverageCards();
+  const avgObs=observations.slice(-periods.avg);
+  drawLine("avgChart",avgObs.map(row=>({date:row.date,values:[avgValue(row)]})),
+    {lines:[{color:"#204b92"}]});
+  document.getElementById("avgStatus").textContent=statusText(avgObs,periods.avg);
+
+  const spreadObs=observations.slice(-periods.spread);
+  const visibleSeries=series.filter(entry=>active.has(entry.key));
+  if(visibleSeries.length){
+    drawLine("spreadChart",spreadObs.map(row=>({
+      date:row.date,
+      values:visibleSeries.map(entry=>row[entry.key]-row.PAAAD00)
+    })),{reference:250,lines:visibleSeries});
+  } else setup("spreadChart");
+  document.getElementById("spreadStatus").textContent=
+    statusText(spreadObs,periods.spread)+" · 에틸렌 표시 차액은 가격에서 납사만 차감함.";
+
+  drawBars("crudeChart",
+    ["12/14","12/15"],
+    [
+      {color:"#387ce6",values:[77.52,76.08]},
+      {color:"#e15872",values:[84.78,null]},
+      {color:"#14a486",values:[79.01,79.09]}
+    ],110,"");
+  drawBars("straitChart",
+    ["12/11","12/12","12/13"],
+    [{color:"#3779e9",values:[16,9,12]}],20,"척");
+}
+
+document.querySelectorAll(".controls button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const group=button.closest(".controls");
+    group.querySelectorAll("button").forEach(element=>element.classList.remove("active"));
+    button.classList.add("active");
+    periods[group.dataset.chart]=Number(button.dataset.days);
+    render();
+  });
+});
+window.addEventListener("resize",render);
+render();
+</script>
+</body>
+</html>
