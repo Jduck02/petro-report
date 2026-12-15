@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1797293480138",
+    "title": "PLATTS 일간 보고 | 2026-12-14",
+    "category": "daily",
+    "date": "2026-12-15",
+    "provider": "PLATTS",
+    "summary": "납사 하락으로 여천NCC 가중 차액 소폭 확대 · 방향족·LPG 약세, 해상 운송 위험 지속",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-15_PLATTS_일간_보고___2026-12-14.html"
+  },
+  {
     "id": "user-1797204119654",
     "title": "PLATTS 일간 보고 | 2026-12-11",
     "category": "daily",
