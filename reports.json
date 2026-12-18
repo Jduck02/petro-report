@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1797557606467",
+    "title": "PLATTS 일간 보고 | 2026-12-17",
+    "category": "daily",
+    "date": "2026-12-18",
+    "provider": "PLATTS",
+    "summary": "해상 공격으로 원유·납사 반등 · 에틸렌 가격 정체로 여천NCC 가중 차액 축소",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-18_PLATTS_일간_보고___2026-12-17.html"
+  },
+  {
     "id": "user-1797378160258",
     "title": "PLATTS 일간 보고 | 2026-12-15",
     "category": "daily",
