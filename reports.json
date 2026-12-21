@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1797896172631",
+    "title": "PLATTS 일간 보고 | 2026-12-21",
+    "category": "daily",
+    "date": "2026-12-22",
+    "provider": "PLATTS",
+    "summary": "납사 소폭 상승·주요 화학제품 약세로 가중 차액 축소 · 호르무즈 통항 감소",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-22_PLATTS_일간_보고___2026-12-21.html"
+  },
+  {
     "id": "user-1797813498972",
     "title": "PLATTS 일간 보고 | 2026-12-18",
     "category": "daily",
