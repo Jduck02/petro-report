@@ -1,5 +1,26 @@
 [
   {
+    "id": "user-1798672615128",
+    "title": "PLATTS 일간 보고 | 2026-12-30",
+    "category": "daily",
+    "date": "2026-12-31",
+    "provider": "PLATTS",
+    "summary": "미국 원유 재고 증가로 유가 하락 · 납사 동반 약세에도 지정 가중 차액 소폭 확대",
+    "tags": [
+      "일간",
+      "시장보고",
+      "원유",
+      "납사",
+      "에틸렌",
+      "프로필렌",
+      "벤젠",
+      "스티렌",
+      "제품"
+    ],
+    "author": "PLATTS",
+    "filePath": "./reports/daily/2026-12-31_PLATTS_일간_보고___2026-12-30.html"
+  },
+  {
     "id": "user-1798587277991",
     "title": "PLATTS 일간 보고 | 2026-12-29",
     "category": "daily",
